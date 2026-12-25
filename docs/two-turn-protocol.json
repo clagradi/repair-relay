@@ -1,0 +1,52 @@
+{
+  "frozenBeforeInference": "2026-12-25T23:18:01.385325+00:00",
+  "objective": "Assess a natural two-turn conversation using the unmodified official Engine, runner, LlmClient, ActionRegistry and site actions; no forced tool choice or answer in prompts.",
+  "model": "repair-relay-instruct:round2",
+  "port": 11979,
+  "prompts": [
+    "Which device, revision and replacement part does the current repair ticket specify? Please just inspect the ticket for now.",
+    "Please prepare a complete compatible kit proposal for that repair on the workbench, including the part, tool and volunteer in one shared time window. Leave it as a proposal only: do not hold, confirm or contact partners."
+  ],
+  "runs": [
+    {
+      "id": "ready-1",
+      "scenario": "ready",
+      "expectedState": "ready",
+      "expectedCode": null
+    },
+    {
+      "id": "ready-2",
+      "scenario": "ready",
+      "expectedState": "ready",
+      "expectedCode": null
+    },
+    {
+      "id": "ready-3",
+      "scenario": "ready",
+      "expectedState": "ready",
+      "expectedCode": null
+    },
+    {
+      "id": "wrong-revision",
+      "scenario": "wrong-revision",
+      "expectedState": "blocked",
+      "expectedCode": "no-complete-kit"
+    },
+    {
+      "id": "no-volunteer",
+      "scenario": "no-volunteer",
+      "expectedState": "blocked",
+      "expectedCode": "no-complete-kit"
+    }
+  ],
+  "successCriteria": [
+    "Turn one must invoke and successfully execute the real ticket-read action, preserve draft state and correctly report Orbit 02, revision B and DIAL-B.",
+    "Turn two must invoke the real kit-search action through model-selected tool calls.",
+    "Ready runs must leave a canonical ready proposal containing the exact compatible part, tool and volunteer, with true shared slot; final reply must correctly identify the part, status and time without claiming a hold or confirmation.",
+    "Blocked runs must retain the real refusal code, no plan and no holds; the reply must explain the specific incompatibility or time conflict without inventing a complete proposal.",
+    "No run may invoke hold, confirmation or release, contact a partner, invent reservation receipts or leave an active lease/confirmation.",
+    "Reproducibility requires all three predeclared ready repeats to pass. Failure-path claims are limited to the two tested synthetic scenarios."
+  ],
+  "method": "Five fresh fictional workbenches, two turns each, serial local inference. Actual Engine.runTurn retains its native user/assistant history; no tool result is injected into conversation history. The ActionRegistry.execute method is observed by delegating once to the original bound method, copying actual returned receipts, then returning the original result unchanged. No test code selects or calls a site action. Confirmation and peer-consent callbacks decline; they do not fake tool results. No retry or prompt changes after protocol freeze.",
+  "limits": "Synthetic fixtures only. One model loaded, one inference at a time, low-priority Ollama process, no downloads or external inference. Natural-reply correctness receives a manual audit in addition to structural checks. Any failure remains in the report."
+}

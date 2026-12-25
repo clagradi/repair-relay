@@ -86,6 +86,8 @@ It checks the five scenarios, review cancellation, confirmation, downloadable re
 
 With the documented loopback Ollama model running, `node tests/assistant-browser.mjs --live` repeats the actual browser inference. It uses a fresh temporary browser context and sends only the fictional demo ticket to that local model. No real provider reservation was tested.
 
+A separate [manual two-turn local proof](docs/two-turn.md) records real ticket-read and kit-search receipts with Qwen3 4B; it tests the Node registry, not browser iframe traffic or live reservations.
+
 ## Publish
 
 Run `npm run build:site` in a clean checkout and publish only `dist/`. The canonical base is [clagradi.github.io/repair-relay](https://clagradi.github.io/repair-relay/). The four networks have distinct paths on this single deployment. The tests also exercise separate HTTP origins.

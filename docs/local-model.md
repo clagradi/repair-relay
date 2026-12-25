@@ -33,6 +33,8 @@ The default case reads the ticket. Its assertions require two or more real infer
 
 The experimental `--find-kit` case additionally asks for a real kit search and checks that the returned part and proposed state match the workbench. That broader scenario did not pass the response-quality checks during the initial local evaluation. It remains available as a failing diagnostic, separate from the verified ticket read.
 
+A separate [two-turn local demonstration](two-turn.md) now records real ticket-read and kit-search actions through the official Node `Engine`, using Qwen3 4B Instruct 2507. Three complete-kit repetitions and two blocked cases were observed. Its manual smoke is `node tests/two-turn-live.mjs`; it is not part of CI. This Node registry evidence does not establish browser iframe traffic or repair the failing one-turn diagnostic.
+
 The optional JSON record includes the synthetic ticket, final answer, execution trace and response model names. It includes no credential. These are one-run integration checks. They do not measure performance across arbitrary user requests or prove that a model never hallucinates.
 
 ## Observed results on 25 December 2026

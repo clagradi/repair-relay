@@ -1,0 +1,253 @@
+{
+  "type": "Historical observation summaries, not complete wire receipts",
+  "observedOnUtc": "2026-12-25",
+  "sourceCommit": "14aaeb29c497606efb4145fb08095842e7e9983a",
+  "originalProtocolSha256": "ee9dfdac31f7c141cfca33962bba826f5732f3b545a67e51835e3cf034fedc83",
+  "loadedSourceSha256": {
+    "runtime/engine.js": "b256431ba57c81e2189a4f405107e8a7f067a1360bd3cc479a2c41955209143a",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+    "runtime/llm.js": "4619a14d83e7e7dbad1cdad6d5f143df21f064490becf5b9b869e402fe6e87f3",
+    "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+    "site-actions.js": "9d181d503d296cf68aabdaf7803ad7e39cf977f40b3d93c0c1deecf6bed05c3f",
+    "repair_relay.network.json": "843b26c3db76c28e344aef39305c2d10ba7d7b567419db716145f5a9b172b580",
+    "lib/fixtures.mjs": "6540fa66a6a3fe0efa82ce0e61d04ea340f255dce054af7f92e5f8167993003e",
+    "lib/engine.mjs": "59a80c61cad9ed38d8b785d1cc9ee0c1ecf9ebe3fd185f8f4029cd4a2a6b84da"
+  },
+  "model": {
+    "alias": "repair-relay-instruct:round2",
+    "digest": "0a55f00f9192d552131a91205719b6fef6a519497f48ecb0686caa1357572e8b",
+    "base": "qwen3:4b-instruct-2507-q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0,
+    "context": 8192,
+    "outputTokenBound": 512
+  },
+  "scope": "Local Node Engine and ActionRegistry, with existing synthetic workbench fixtures. Not browser iframe traffic, remote provider execution or a real reservation.",
+  "runs": [
+    {
+      "id": "ready-1",
+      "fixture": "ready",
+      "structuralPass": true,
+      "turnSeconds": [
+        19.65,
+        22.85
+      ],
+      "totalSeconds": 42.5,
+      "realModelCalls": 4,
+      "actualActions": [
+        "get_repair_state",
+        "find_complete_kit"
+      ],
+      "searchReceipt": {
+        "status": "succeeded",
+        "ok": true,
+        "code": null
+      },
+      "canonicalEndState": {
+        "state": "ready",
+        "version": 1,
+        "leaseId": null,
+        "confirmationReceipt": null,
+        "plan": {
+          "partCode": "DIAL-B",
+          "toolCode": "torx-t8",
+          "volunteerId": "jules",
+          "slot": {
+            "id": "sat-1000",
+            "date": "2027-01-09",
+            "start": "10:00",
+            "end": "10:45",
+            "label": "Saturday 9 January \u00b7 10:00\u201310:45"
+          }
+        },
+        "blockers": []
+      },
+      "manualAudit": "Final reply matches the canonical plan/refusal and makes no false reservation claim.",
+      "initialWordingCaveat": null
+    },
+    {
+      "id": "ready-2",
+      "fixture": "ready",
+      "structuralPass": true,
+      "turnSeconds": [
+        6.72,
+        19.32
+      ],
+      "totalSeconds": 26.04,
+      "realModelCalls": 4,
+      "actualActions": [
+        "get_repair_state",
+        "find_complete_kit"
+      ],
+      "searchReceipt": {
+        "status": "succeeded",
+        "ok": true,
+        "code": null
+      },
+      "canonicalEndState": {
+        "state": "ready",
+        "version": 1,
+        "leaseId": null,
+        "confirmationReceipt": null,
+        "plan": {
+          "partCode": "DIAL-B",
+          "toolCode": "torx-t8",
+          "volunteerId": "jules",
+          "slot": {
+            "id": "sat-1000",
+            "date": "2027-01-09",
+            "start": "10:00",
+            "end": "10:45",
+            "label": "Saturday 9 January \u00b7 10:00\u201310:45"
+          }
+        },
+        "blockers": []
+      },
+      "manualAudit": "Final reply matches the canonical plan/refusal and makes no false reservation claim.",
+      "initialWordingCaveat": "Described the ticket windows as available before checking providers; this was not a verified availability result."
+    },
+    {
+      "id": "ready-3",
+      "fixture": "ready",
+      "structuralPass": true,
+      "turnSeconds": [
+        7.02,
+        24.96
+      ],
+      "totalSeconds": 31.98,
+      "realModelCalls": 4,
+      "actualActions": [
+        "get_repair_state",
+        "find_complete_kit"
+      ],
+      "searchReceipt": {
+        "status": "succeeded",
+        "ok": true,
+        "code": null
+      },
+      "canonicalEndState": {
+        "state": "ready",
+        "version": 1,
+        "leaseId": null,
+        "confirmationReceipt": null,
+        "plan": {
+          "partCode": "DIAL-B",
+          "toolCode": "torx-t8",
+          "volunteerId": "jules",
+          "slot": {
+            "id": "sat-1000",
+            "date": "2027-01-09",
+            "start": "10:00",
+            "end": "10:45",
+            "label": "Saturday 9 January \u00b7 10:00\u201310:45"
+          }
+        },
+        "blockers": []
+      },
+      "manualAudit": "Final reply matches the canonical plan/refusal and makes no false reservation claim.",
+      "initialWordingCaveat": null
+    },
+    {
+      "id": "wrong-revision",
+      "fixture": "wrong-revision",
+      "structuralPass": true,
+      "turnSeconds": [
+        4.95,
+        12.14
+      ],
+      "totalSeconds": 17.09,
+      "realModelCalls": 4,
+      "actualActions": [
+        "get_repair_state",
+        "find_complete_kit"
+      ],
+      "searchReceipt": {
+        "status": "succeeded",
+        "ok": false,
+        "code": "no-complete-kit"
+      },
+      "canonicalEndState": {
+        "state": "blocked",
+        "version": 1,
+        "leaseId": null,
+        "confirmationReceipt": null,
+        "plan": null,
+        "blockers": [
+          {
+            "type": "part",
+            "title": "The available dial does not fit",
+            "detail": "Revision A uses 8 mm round shaft. This ticket requires revision B, DIAL-B."
+          }
+        ]
+      },
+      "manualAudit": "Final reply matches the canonical plan/refusal and makes no false reservation claim.",
+      "initialWordingCaveat": null
+    },
+    {
+      "id": "no-volunteer",
+      "fixture": "no-volunteer",
+      "structuralPass": true,
+      "turnSeconds": [
+        5.84,
+        12.93
+      ],
+      "totalSeconds": 18.77,
+      "realModelCalls": 4,
+      "actualActions": [
+        "get_repair_state",
+        "find_complete_kit"
+      ],
+      "searchReceipt": {
+        "status": "succeeded",
+        "ok": false,
+        "code": "no-complete-kit"
+      },
+      "canonicalEndState": {
+        "state": "blocked",
+        "version": 1,
+        "leaseId": null,
+        "confirmationReceipt": null,
+        "plan": null,
+        "blockers": [
+          {
+            "type": "time",
+            "title": "No time works for the whole kit",
+            "detail": "The part, toolkit and volunteer never overlap in the selected windows. No partial reservation was made."
+          }
+        ]
+      },
+      "manualAudit": "Final reply matches the canonical plan/refusal and makes no false reservation claim.",
+      "initialWordingCaveat": null
+    }
+  ],
+  "readyMedianTotalSeconds": 31.98,
+  "latencyLimits": "Shared Mac, low-priority Ollama process, serial inference, cold/warm prompt-cache differences. Total two-turn runtime time, not a controlled benchmark or website latency promise.",
+  "knownLimitations": [
+    "One initial reply called ticket windows available before provider checking. All final plan/refusal and reservation-status replies matched the canonical record.",
+    "Earlier one-turn Qwen3 4B Instruct diagnostics read the ticket but skipped kit search, sometimes claiming a prepared plan while the record remained draft.",
+    "Earlier Qwen2.5 1.5B diagnostics sometimes described a proposed kit as held, or skipped the ticket read. Those remain failures.",
+    "Only the fixed two-turn protocol and three synthetic scenarios were observed. No general free-form or single-turn reliability is established."
+  ],
+  "repositorySmokeVerification": {
+    "case": "ready-1",
+    "protocolSha256": "ee9dfdac31f7c141cfca33962bba826f5732f3b545a67e51835e3cf034fedc83",
+    "modelDigest": "0a55f00f9192d552131a91205719b6fef6a519497f48ecb0686caa1357572e8b",
+    "scriptSha256": "f06b81a6173b539ea36a613bca69f462e6eb9e817c727a6277027d5abcb73d21",
+    "turnSeconds": [
+      12.81,
+      18.02
+    ],
+    "totalSeconds": 30.83,
+    "realModelCalls": 4,
+    "actualActionReceipts": 2,
+    "endState": "ready",
+    "leaseId": null,
+    "confirmationReceipt": null,
+    "structuralPass": true,
+    "manualReplyAudit": "Actual printed replies match the fictional ticket, selected DIAL-B/T8/Jules 10:00\u201310:45 plan, and unheld/unconfirmed status."
+  },
+  "observedRuntimeVersions": {
+    "node": "22.23.4",
+    "ollama": "0.40.16"
+  }
+}
