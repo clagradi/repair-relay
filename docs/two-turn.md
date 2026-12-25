@@ -1,8 +1,8 @@
 # Repeating the real two-turn local demonstration
 
-This optional manual smoke uses a real local model with the unchanged official `Engine.runTurn`, streaming `LlmClient`, runner and `ActionRegistry`. It reads a fictional ticket, then prepares a kit proposal on a second user request. **It is a local Node registry test, not browser iframe traffic.** It does not test browser discovery, cross-origin action transport, a live provider or a real reservation.
+Both checks use a real local model with the unchanged official `Engine.runTurn`, streaming `LlmClient`, runner and `ActionRegistry`. They use the same two prompts. One check exercises the visible browser chat and one isolates the registry in Node. The inventory, volunteers and reservations are fictional.
 
-It is separate from `npm test` and CI. The script never starts a server, downloads weights, creates an account or uses a paid API. All model inference must use a loopback HTTP endpoint. The literal `ollama-local` is a placeholder for the reference client, not a credential.
+Both checks are separate from `npm test` and CI. The browser check starts a temporary local website. Neither check downloads weights, creates an account or uses a paid API. All model inference must use a loopback HTTP endpoint. The literal `ollama-local` is a placeholder for the reference client, not a credential.
 
 ## Setup
 
@@ -34,7 +34,32 @@ OLLAMA_HOST=127.0.0.1:11979 ollama create repair-relay-instruct:round2 -f "$rela
 rm "$relay_modelfile"
 ```
 
-Run one fresh, two-turn conversation from the project directory:
+## Visible browser chat
+
+In the project directory, with Node 22 and the dedicated Ollama server running, run the following. If you have Chromium installed, set `CHROME_EXECUTABLE` to its absolute path and skip the install step for Chromium.
+
+```sh
+npm ci
+npx playwright install chromium
+node tests/browser-conversation.mjs
+```
+
+Playwright opens a fresh browser, configures the assistant through its settings, types both prompts and inspects the visible record, action trace and application state. The browser uses port 11979 for Ollama. The script restricts page HTTP requests to the local site and the model endpoint. A new run overwrites the local screenshots and JSON in `artifacts/conversation/`. Review the replies alongside the record.
+
+In [one observed run](browser-conversation.json) on application commit [f521f9e](https://github.com/clagradi/repair-relay/commit/f521f9ee1a7b1aace63d1ad491369b09fd2960fa), four model requests produced two tool calls, with no browser errors or blocked requests.
+
+| Turn | Actual action | Visible record | Wall time |
+| --- | --- | --- | ---: |
+| [Read the ticket](ticket-read.png) | `website_get_repair_state` | No kit proposed | 15.70 s |
+| [Prepare a kit](kit-proposal.png) | `website_find_complete_kit` | Proposed · nothing held | 20.69 s |
+
+The assistant correctly reported Orbit 02 revision B, the DIAL-B part, a Torx T8 driver set, Jules and the 10:00–10:45 slot on 9 January 2027. The plan contained `dial-b`, `t8-early` and `jules`. Both snapshots show no lease and no confirmation. The test stops at that boundary. It makes no claim about live partner services, remote transactions or typical response speed.
+
+![Browser showing the proposed kit and the unreserved workbench record](kit-proposal.png)
+
+## Node registry check
+
+Run one fresh, two-turn conversation from the project directory. This check calls the registered actions in Node, without browser discovery or iframe traffic.
 
 ```sh
 node tests/two-turn-live.mjs
@@ -54,7 +79,7 @@ The exact user prompts are:
 
 Neither prompt supplies an answer, names a tool or preselects a slot. All tools remain available and their selection is automatic. Engine retains its native user/assistant history; the harness injects no tool receipt into that history. It loads the local published network/manifest JSON directly and registers the application's real actions. A transparent observer copies receipts returned by the original registry executor and returns the original result unchanged.
 
-## Recorded evidence
+## Node observations
 
 [Clean observation summaries](two-turn-evidence.json) record the source commit, loaded source hashes, model digest, each case's receipts and canonical end state.
 

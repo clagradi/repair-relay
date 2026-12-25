@@ -86,7 +86,7 @@ It checks the five scenarios, review cancellation, confirmation, downloadable re
 
 With the documented loopback Ollama model running, `node tests/assistant-browser.mjs --live` repeats the actual browser inference. It uses a fresh temporary browser context and sends only the fictional demo ticket to that local model. No real provider reservation was tested.
 
-A separate [manual two-turn local proof](docs/two-turn.md) records real ticket-read and kit-search receipts with Qwen3 4B; it tests the Node registry, not browser iframe traffic or live reservations.
+[Two requests in the browser chat](docs/two-turn.md#visible-browser-chat) took Qwen3 4B from a ticket to a compatible proposal. [See the screen](docs/kit-proposal.png) or [inspect the tool trace](docs/browser-conversation.json). A [separate Node check](docs/two-turn.md#node-observations) also covers a wrong part and incompatible slots. No real reservations were made.
 
 ## Publish
 
