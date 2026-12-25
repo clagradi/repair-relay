@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244c55">
+  <meta name="description" content="Get the matching part, a tool and a repair partner to the same table. A working Open Agentic Web prototype with fictional provider records.">
+  <title>Repair Relay — One complete repair kit</title>
+  <link rel="icon" href="assets/relay-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to the repair workbench</a>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="Repair Relay home"><img src="assets/relay-mark.svg" width="34" height="34" alt=""><span>Repair Relay</span></a>
+    <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#record">Repair record</a><a href="#agent" class="agent-nav">Ask the agent <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="intro-context"><span class="tiny-lamp" aria-hidden="true"></span> The neighbourhood repair desk</p><h1 id="page-title">A free slot won’t <br>fix a broken lamp.</h1></div>
+      <div class="intro-copy"><p>A matching part. The right tool. Someone who can help.</p><p>Bring all three to the same table, at the same time.</p><a href="#workbench" class="text-link">Put a kit together <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <div class="demo-disclosure"><span class="demo-badge">Interactive prototype</span><p>Fictional providers and repair sessions. Reservations stay in this tab. No payments or real bookings.</p><button class="quiet" id="about-demo" type="button">What is working?</button></div>
+    <section id="workbench" class="workbench" aria-labelledby="workbench-heading">
+      <div class="bench-toolbar"><h2 id="workbench-heading">Your repair workbench</h2><div class="scenario-field"><label for="scenario">Try a situation</label><select id="scenario" name="scenario"><option value="ready">Everything lines up</option><option value="wrong-revision">Same lamp. Wrong part.</option><option value="tool-race">A tool disappears</option><option value="no-volunteer">No shared time</option><option value="unknown-revision">A missing detail</option></select></div></div>
+      <div class="bench-body">
+        <aside class="ticket" aria-label="Repair ticket">
+          <div class="ticket-top"><span>Repair ticket</span><strong>014</strong></div>
+          <div class="lamp-drawing"><svg viewBox="0 0 310 235" role="img" aria-labelledby="lamp-title"><title id="lamp-title">An exploded illustration of a fictional Orbit 02 desk lamp and its cracked control dial</title><defs><pattern id="drawing-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" stroke-opacity=".07"/></pattern></defs><rect width="310" height="235" fill="url(#drawing-grid)"/><g fill="none" stroke="#2c535b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M109 185h117l11 12H97z" fill="#d3dcdb"/><path d="M166 182v-65l38-39"/><path d="m155 114 40-40 9 4-38 39z" fill="#bdcccb"/><path d="m186 65 27 15 23-38-27-15z" fill="#dfb64d"/><path d="m209 27 27 15"/><path d="m213 80 20 9 23-38-20-9z" fill="#f2cb68"/><path d="m233 89 23-38 9 14-13 22z" fill="#f7edc8"/><path d="M144 190h15"/><circle cx="184" cy="187" r="5" fill="#244c55"/><path d="M237 198c30 0 36 13 54 13"/><path d="M89 127h42" stroke-dasharray="3 5" stroke-width="1.5"/><path d="M133 127h19" stroke-width="1.5"/><path d="m91 119 0 16" stroke-width="1.5"/><path d="m76 116 11 0 0 22-11 0-5-5v-12z" fill="#e6b44d"/><path d="m79 116-3 9 7 3-4 10" stroke="#9b5832" stroke-width="1.5"/><path d="M77 138v21H32" stroke-width="1"/><path d="M117 197H45v-20" stroke-width="1"/></g><g fill="#244c55" font-family="IBM Plex Sans, sans-serif" font-size="10"><text x="19" y="173">CONTROL DIAL</text><text x="19" y="186" font-size="9" fill="#667a7c">revision matters</text><text x="199" y="132" font-size="9" fill="#667a7c">Orbit 02</text></g></svg></div>
+          <div class="ticket-details"><h3>Orbit 02<span>Desk lamp</span></h3><dl><div><dt>Device revision</dt><dd id="ticket-revision">B</dd></div><div><dt>Matching part</dt><dd id="ticket-part">DIAL-B</dd></div><div><dt>Needed tool</dt><dd>Torx T8 driver</dd></div></dl><p id="ticket-note">The outer control dial is cracked. Revision B is printed under the base.</p></div>
+          <div class="ticket-footer"><span class="ticket-dot" aria-hidden="true"></span> Demonstration device</div>
+        </aside>
+        <div class="assembly">
+          <div class="assembly-heading"><div><p class="small-label">One repair, three providers</p><h3 id="kit-title">Let’s find the whole kit.</h3></div><span class="status-pill" id="status-pill">Ready to start</span></div>
+          <div class="kit-resources" id="kit-resources" aria-label="Required repair resources"></div>
+          <div class="connection"><span aria-hidden="true"></span><p>All three must share one time window.</p><span aria-hidden="true"></span></div>
+          <div class="session" id="session"><span class="session-icon" aria-hidden="true">◷</span><div><h4 id="session-title">A session that works for everyone</h4><p id="session-description">Check Saturday 9 January, between 10:00 and 11:45.</p></div><strong id="hold-timer" hidden></strong></div>
+          <div class="outcome" id="outcome" role="status" aria-live="polite"></div>
+          <div class="actions"><button class="button primary" id="main-action" type="button">Find a complete kit <span aria-hidden="true">↗</span></button><button class="button secondary" id="secondary-action" type="button" hidden>Release kit</button></div>
+          <p class="action-note" id="action-note">We check the part revision, availability and time overlap before holding anything.</p>
+          <details class="evidence" id="evidence"><summary><span>Why this kit fits</span><span id="evidence-count">See the matching rules</span></summary><div id="evidence-body"></div></details>
+        </div>
+      </div>
+    </section>
+    <section class="record" id="record" aria-labelledby="record-title"><div class="section-heading"><div><p class="small-label">Nothing hidden between the steps</p><h2 id="record-title">The repair record</h2></div><button class="quiet" id="download-record" type="button">Download record <span aria-hidden="true">↓</span></button></div><ol id="event-list" class="event-list" tabindex="0" aria-label="Repair events, newest first"></ol></section>
+    <section id="how" class="how" aria-labelledby="how-title"><div><p class="small-label">A little coordination goes a long way</p><h2 id="how-title">Don’t carry a broken lamp<br>to an empty table.</h2><p>Repair Relay checks what a session needs before you make the trip. Each provider keeps its own catalogue. Your repair only moves forward when every requirement is met.</p></div><ol><li><span>1</span><div><h3>Match the details</h3><p>A revision B dial can look just like revision A. The exact part number decides.</p></div></li><li><span>2</span><div><h3>Hold the whole kit</h3><p>A part, a toolkit and a volunteer share a five-minute hold. If one disappears, the rest are released.</p></div></li><li><span>3</span><div><h3>Review, then confirm</h3><p>See each reservation and its evidence. Confirmation checks the holds again.</p></div></li></ol></section>
+    <section class="assistant-section" id="agent" aria-labelledby="assistant-title"><details id="agent-panel"><summary><span><span class="small-label">Open Agentic Web</span><strong id="assistant-title">Work with the repair agent</strong></span><span class="open-label">Open assistant +</span></summary><div class="assistant-content"><p>Ask in your own words, inspect the provider catalogues or ask for a kit. The same matching and reservation rules power the workbench and the agent.</p><p class="assistant-note">The workbench needs no AI account. Free-form chat uses the model and key you choose. Your message and the demo records the agent reads go to that provider. Your provider may charge for use.</p><p id="assistant-status" role="status">Open this panel to start the official browser runtime.</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></div></details></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="./"><img src="assets/relay-mark.svg" width="25" height="25" alt=""><span>Repair Relay</span></a><p>Keep useful things in use.</p><div><a href="docs/research.md">Research &amp; limits</a><a href="agent-manifest.json">Agent manifest</a><button type="button" class="quiet" id="reset-demo">Reset demonstration</button></div></footer>
+  <dialog id="review-dialog" aria-labelledby="review-title"><form method="dialog"><button class="dialog-x" value="decline" aria-label="Close review">×</button><span class="demo-badge">Demonstration reservation</span><h2 id="review-title" tabindex="-1">Confirm the whole kit?</h2><p id="review-text">All three providers are holding a resource for this fictional session.</p><div id="review-details"></div><p class="review-note">No charge. No real appointment. You can release these demo reservations.</p><div class="dialog-buttons"><button class="button primary" id="confirm-kit" value="confirm">Confirm demo session</button><button class="button secondary" value="decline">Keep reviewing</button></div></form></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><form method="dialog"><button class="dialog-x" value="close" aria-label="Close explanation">×</button><h2 id="about-title">What is working?</h2><p>This is an executable reservation prototype with synthetic provider data. Try a mismatched revision, a changing offer or a missing time window.</p><ul><li>Exact model and revision matching.</li><li>Five-minute holds checked against offer versions.</li><li>Release of earlier holds when a later provider refuses.</li><li>Rechecking, idempotent confirmation and downloadable receipts.</li><li>The official browser agent runtime, public networks and read-only action bridges.</li></ul><p>Cross-provider stock and appointments are simulated in this tab. Reloading resets the simulation. No real inventory system, repair diagnosis, payment or booking service is connected. AI chat needs your model connection and has not been validated with a paid model.</p><button class="button primary" value="close">Back to the workbench</button></form></dialog>
+</body>
+</html>

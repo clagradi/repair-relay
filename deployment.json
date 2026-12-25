@@ -1,0 +1,6 @@
+{
+  "base": "https://clagradi.github.io/repair-relay/",
+  "publicRuntime": true,
+  "generatedBy": "scripts/build.mjs",
+  "upstream": "2775370b561495317472a1edaf879d1dbf28f353"
+}

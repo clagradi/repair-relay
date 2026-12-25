@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "repair_relay",
+      "front_man": "repair_coordinator",
+      "aliases": [
+        "repair_relay",
+        "repair_coordinator"
+      ],
+      "url": "repair_relay"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

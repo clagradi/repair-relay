@@ -1,0 +1,83 @@
+{
+  "brand": "Repair Relay",
+  "networks": [
+    {
+      "name": "repair_relay",
+      "front_man": "repair_coordinator",
+      "hocon": "./repair_relay.network.json",
+      "description": "Coordinate an exact replacement part, a borrowed tool and an assembly volunteer for one fictional repair session. All reservation effects remain in this visitor’s tab.",
+      "tags": [
+        "agentified-website",
+        "community-repair"
+      ],
+      "sample_queries": [
+        "Can you find the right part, tool and person for this lamp?",
+        "Why does the revision A dial not fit?",
+        "Hold the complete kit for me.",
+        "Confirm my demo repair session.",
+        "Can you book a real repair or pay for a replacement?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://clagradi.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the three published demonstration provider networks are allowed. Third-party contacts need visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repair_relay",
+    "front_man": "repair_coordinator",
+    "available": false,
+    "reason": "Static browser network. No hosted MCP endpoint is deployed."
+  },
+  "theme": {
+    "primary": "#244c55"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repair_relay",
+        "front_man": "repair_coordinator",
+        "aliases": [
+          "repair_relay",
+          "repair_coordinator"
+        ],
+        "url": "repair_relay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_repair_state",
+      "find_complete_kit",
+      "hold_complete_kit",
+      "confirm_demo_session",
+      "release_demo_kit"
+    ]
+  }
+}
