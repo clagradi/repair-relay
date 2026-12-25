@@ -1,0 +1,19 @@
+Repair Relay original application code, copy and SVG illustrations
+Copyright 2026 Claudio Gradi
+MIT license in LICENSE
+
+Cognizant AI Lab agentic-web reference implementation
+Source https://github.com/cognizant-ai-labs/agentic-web
+Pinned upstream commit 2775370b561495317472a1edaf879d1dbf28f353
+Apache License 2.0 in vendor/agentify/LICENSE and runtime/LICENSE.txt
+The browser runtime under runtime/ and providers/*/runtime/ is copied unchanged.
+Build scripts, templates and the scripted test model are attributed to that source.
+The runtime records its own nsdeploy provenance in runtime/README.md.
+
+Barlow Condensed font
+Distributed through @fontsource/barlow-condensed
+SIL Open Font License 1.1 in assets/fonts/OFL-Barlow.txt
+
+IBM Plex Sans font
+Distributed through @fontsource/ibm-plex-sans
+SIL Open Font License 1.1 in assets/fonts/OFL-IBM-Plex.txt

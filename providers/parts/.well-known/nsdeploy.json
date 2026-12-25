@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "parts_supply",
+      "front_man": "parts_catalogue_agent",
+      "aliases": [
+        "parts_supply",
+        "parts_catalogue_agent"
+      ],
+      "url": "parts_supply"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,101 @@
+# Repair Relay
+
+[Try the live workbench](https://clagradi.github.io/repair-relay/) · [Agent manifest](https://clagradi.github.io/repair-relay/agent-manifest.json) · [Local model test](docs/local-model.md)
+
+Get the matching replacement part, a borrowed tool and an assembly volunteer to the same repair table. Repair Relay is an English-language, browser-executable prototype for the Open Agentic Web Challenge.
+
+The demonstration solves a small but costly coordination problem. A repair appointment is useful only when the exact compatible part, the right equipment and an available volunteer overlap. The app checks those dependencies, holds the complete kit for five minutes and releases earlier holds if another provider withdraws its offer.
+
+**All providers, people, devices, stock and reservations in this repository are fictional.** The reservation coordinator runs in the current browser tab. It does not book a real service, diagnose a real appliance or process payments. Reloading resets the simulation.
+
+## Run locally
+
+Node.js 22 or later is required. The published application has no framework or production package dependency. Fonts, illustrations and the official agent runtime are included locally.
+
+```bash
+npm ci
+npm start
+```
+
+Open `http://127.0.0.1:4173/repair-relay/`. Use `npm start -- --port 4183` for another port. The local server remaps this application's published peer URLs to its loopback origin in memory. It does not change the production bundle.
+
+The workbench runs without an AI account. Open **Work with the repair agent** for free-form requests. The official Cognizant runtime uses the model and credentials chosen in its settings. Chat content and the demo records read by the agent reach that model provider. A provider may charge for use. No model key is included in this repository.
+
+## Try the important cases
+
+| Situation | What to try | Observable outcome |
+| --- | --- | --- |
+| Everything lines up | Find, hold, review, confirm | Three matching fictional reservations and a downloadable record |
+| Same lamp. Wrong part. | Find a kit | Revision A is refused for the revision B device |
+| A tool disappears | Find, then hold | The toolkit is withdrawn during reservation, earlier holds are released, then the later slot can be planned |
+| No shared time | Find a kit | Individually available resources never form a complete kit |
+| A missing detail | Find a kit | The app asks for the device revision and reserves nothing |
+| Expired hold | Wait five minutes after holding | The resources are released and confirmation is refused |
+
+The **Repair record** exposes the outcome of each step. **Why this kit fits** shows the exact matching rules. The record download contains the ticket, rules, events and any demonstration reservation references. It contains no model credentials.
+
+## Open Agentic Web implementation
+
+The [official Cognizant agentic-web implementation](https://github.com/cognizant-ai-labs/agentic-web) is vendored at commit `2775370b561495317472a1edaf879d1dbf28f353`. Its browser runtime is copied unchanged under `runtime/` and each provider. Its compiler creates the network JSON, discovery files and action bridge pages.
+
+The main network `repair_relay` has one coordinator agent and five website actions. It uses the same domain methods as the manual interface.
+
+The **Workbench record** stays above the scrolling chat messages, including on mobile. Its proposed, held, confirmed, expired, released and uncertain states come directly from the coordinator. A confirmation label requires all three reservation references. Chat prose cannot change this record. The **Try actions without AI** drawer invokes the registered website actions directly and displays their actual receipts. Confirmation still opens the same human review dialog. A successful tool invocation with an unsuccessful business result is shown as incomplete.
+
+| Action | Effect | Scope |
+| --- | --- | --- |
+| `get_repair_state` | Read | Current tab's fictional ticket, plan, holds and events |
+| `find_complete_kit` | Reversible write | Propose an exact matching kit |
+| `hold_complete_kit` | Reversible write | Hold three demo resources with offer-version checks |
+| `confirm_demo_session` | Reviewed confirmation | Check current hold reference/version, show a browser dialog, create three fictional references |
+| `release_demo_kit` | Reversible write | Release the current demo request's resources |
+
+Three provider networks independently publish public baseline catalogues. Their read-only bridges share those public fixtures. The main bridge shares baseline capabilities only. **It never exposes a visitor's current ticket, holds or repair record to peers.** No remote bridge can change a visitor's reservations.
+
+The compiled main network declares these provider peers, under the intended production base `https://clagradi.github.io/repair-relay/`.
+
+- `providers/parts/parts_supply`
+- `providers/tools/tools_supply`
+- `providers/volunteers/volunteers_supply`
+
+This delivery includes real browser-runtime orchestration and working read-only cross-origin bridges. Reservation writes are a local simulation of cooperating providers. A production integration needs actual provider APIs, durable storage and recovery after partial or uncertain writes. The project makes no global atomic-transaction guarantee across arbitrary websites.
+
+## Build, inspect and test
+
+```bash
+npm run build
+npm run check
+npm test
+npm run test:browser
+node tests/assistant-browser.mjs
+```
+
+`build` regenerates four HOCON sources, their manifests and discovery files using the official compiler. `check` checks the same bundle without rewriting it. To target another production address use `npm run build -- --base https://your-host.example/repair-relay/` and pass the same base to `check`.
+
+The compiler emits one advisory per network because the optional `cruse` generative UI feature is intentionally disabled. Repair Relay uses a fixed workbench and an explicit reservation review dialog. These are configuration advisories, not failed checks.
+
+The upstream runtime documents additional limits in `runtime/README.md`. In particular, an unresponsive peer can leave a request waiting. Its optional agent conversation is not a background monitor, and it does not survive closing the tab. Those runtime behaviours have not been redesigned here.
+
+Local verification on 25 December 2026 covered 17 domain tests, three workbench status tests and eight tests against the actual action registry, validator and agent runner. Scripted model responses drive those integration tests. They do not measure model reasoning quality.
+
+The browser suite uses Playwright with a separate, temporary browser context. By default it launches macOS Chrome from `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`. Set `CHROME_EXECUTABLE` to another Chromium executable when needed. It never uses the signed-in browser profile.
+
+It checks the five scenarios, review cancellation, confirmation, downloadable receipts, hold expiry, a changing offer, one actual cross-origin provider read, desktop/mobile layout and axe WCAG A/AA checks. The assistant suite also exercises registered actions without a model, verifies the record throughout the reservation lifecycle and checks that it remains visible while the message field has focus on mobile. Evidence is written under `artifacts/`, which is ignored by Git.
+
+**Real local inference has been verified for the ticket reader.** The original Cognizant streaming client and runner used a local Qwen2.5 1.5B model to read the actual ticket and answer Orbit 02, revision B, DIAL-B. The browser test applied the model through the real settings UI and received the correct response. Free-form kit search remains unreliable with this small model. One run invoked both real tools but incorrectly described a proposed kit as held. The authoritative workbench record and reviewed confirmation remain visible independently of those answers. See [the setup, observed results and limitations](docs/local-model.md).
+
+With the documented loopback Ollama model running, `node tests/assistant-browser.mjs --live` repeats the actual browser inference. It uses a fresh temporary browser context and sends only the fictional demo ticket to that local model. No real provider reservation was tested.
+
+## Publish
+
+Run `npm run build:site` in a clean checkout and publish only `dist/`. The canonical base is [clagradi.github.io/repair-relay](https://clagradi.github.io/repair-relay/). The four networks have distinct paths on this single deployment. The tests also exercise separate HTTP origins.
+
+A host must allow CORS on public manifests, network JSON, `links.json` and discovery files. Read bridges must be frameable. The reference coded-tool worker expects the CSP described in `runtime/README.md`. This project does not publish executable coded-tool bundles.
+
+## Research and originality
+
+See [the problem evidence and competitor comparison](docs/research.md). Community repair software and agentic neighbourhood networks already exist. The contribution pursued here is a narrowly demonstrated complete-kit workflow with exact revision matching, bounded holds, compensating release and visible uncertainty. Focused research cannot establish that no similar system exists anywhere.
+
+## License and credits
+
+Original Repair Relay application code, copy and SVG illustrations are MIT licensed. The unchanged Cognizant runtime and its build templates are Apache-2.0 licensed. The original source and commit are recorded under `vendor/agentify/`. Barlow Condensed and IBM Plex Sans are distributed under their included SIL Open Font Licenses. See `LICENSE`, `NOTICE` and `assets/fonts/`.

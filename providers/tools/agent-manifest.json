@@ -1,0 +1,74 @@
+{
+  "brand": "Common Tools Library",
+  "networks": [
+    {
+      "name": "tools_supply",
+      "front_man": "tools_catalogue_agent",
+      "hocon": "./tools_supply.network.json",
+      "description": "Read Common Tools Library’s public fictional borrowed tool catalogue. It cannot see or change any visitor’s workbench reservations.",
+      "tags": [
+        "agentified-website",
+        "community-repair"
+      ],
+      "sample_queries": [
+        "What borrowed tool can you offer for Orbit 02 revision B?",
+        "Can you reserve a real item for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only public catalogue reads on this site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tools_supply",
+    "front_man": "tools_catalogue_agent",
+    "available": false,
+    "reason": "Static browser network. No hosted MCP endpoint is deployed."
+  },
+  "theme": {
+    "primary": "#244c55"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tools_supply",
+        "front_man": "tools_catalogue_agent",
+        "aliases": [
+          "tools_supply",
+          "tools_catalogue_agent"
+        ],
+        "url": "tools_supply"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog"
+    ]
+  }
+}

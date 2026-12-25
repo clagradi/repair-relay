@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "repair_relay",
+  "front_man": "repair_coordinator",
+  "available": false,
+  "reason": "Static browser network. No hosted MCP endpoint is deployed."
+}

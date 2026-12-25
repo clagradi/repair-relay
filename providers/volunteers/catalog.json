@@ -1,0 +1,31 @@
+{
+  "id": "volunteers",
+  "name": "Neighbourhood Repair Café",
+  "role": "Repair partner",
+  "letter": "R",
+  "description": "A volunteer with the right assembly experience and time.",
+  "offers": [
+    {
+      "id": "jules",
+      "name": "Jules · assembly volunteer",
+      "skill": "small-device-assembly",
+      "detail": "Small-device assembly, 45-minute session",
+      "stock": 1,
+      "slots": [
+        "sat-1000"
+      ]
+    },
+    {
+      "id": "erin",
+      "name": "Erin · assembly volunteer",
+      "skill": "small-device-assembly",
+      "detail": "Small-device assembly, 45-minute session",
+      "stock": 1,
+      "slots": [
+        "sat-1100"
+      ]
+    }
+  ],
+  "demo": true,
+  "notice": "Fictional public catalogue. This is baseline fixture data, not live stock. Workbench reservations are simulated in the visitor’s tab."
+}

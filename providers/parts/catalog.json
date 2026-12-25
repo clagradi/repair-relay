@@ -1,0 +1,37 @@
+{
+  "id": "parts",
+  "name": "Moss Parts Bank",
+  "role": "Replacement part",
+  "letter": "P",
+  "description": "Recovered parts with an exact model and revision match.",
+  "offers": [
+    {
+      "id": "dial-a",
+      "name": "Orbit 02 control dial",
+      "model": "Orbit 02",
+      "revision": "A",
+      "partCode": "DIAL-A",
+      "detail": "8 mm round shaft",
+      "stock": 1,
+      "slots": [
+        "sat-1000",
+        "sat-1100"
+      ]
+    },
+    {
+      "id": "dial-b",
+      "name": "Orbit 02 control dial",
+      "model": "Orbit 02",
+      "revision": "B",
+      "partCode": "DIAL-B",
+      "detail": "6 mm D-shaped shaft",
+      "stock": 1,
+      "slots": [
+        "sat-1000",
+        "sat-1100"
+      ]
+    }
+  ],
+  "demo": true,
+  "notice": "Fictional public catalogue. This is baseline fixture data, not live stock. Workbench reservations are simulated in the visitor’s tab."
+}

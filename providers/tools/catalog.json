@@ -1,0 +1,31 @@
+{
+  "id": "tools",
+  "name": "Common Tools Library",
+  "role": "Borrowed tool",
+  "letter": "T",
+  "description": "A reserved toolkit for the full repair session.",
+  "offers": [
+    {
+      "id": "t8-early",
+      "name": "Torx T8 driver set",
+      "toolCode": "torx-t8",
+      "detail": "Available for the full 45 minutes",
+      "stock": 1,
+      "slots": [
+        "sat-1000"
+      ]
+    },
+    {
+      "id": "t8-late",
+      "name": "Torx T8 driver set",
+      "toolCode": "torx-t8",
+      "detail": "Available for the full 45 minutes",
+      "stock": 1,
+      "slots": [
+        "sat-1100"
+      ]
+    }
+  ],
+  "demo": true,
+  "notice": "Fictional public catalogue. This is baseline fixture data, not live stock. Workbench reservations are simulated in the visitor’s tab."
+}

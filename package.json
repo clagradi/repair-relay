@@ -1,0 +1,21 @@
+{
+  "name": "repair-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "build:site": "npm run check && node scripts/site.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/barlow-condensed": "^5.2.8",
+    "@fontsource/ibm-plex-sans": "^5.2.8",
+    "playwright": "^1.58.0"
+  }
+}

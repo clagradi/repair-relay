@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "volunteers_supply",
+  "front_man": "volunteers_catalogue_agent",
+  "available": false,
+  "reason": "Static browser network. No hosted MCP endpoint is deployed."
+}
