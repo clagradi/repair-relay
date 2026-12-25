@@ -122,3 +122,22 @@ body > dialog button { margin-right: 8px; }
   #agent-app .agent-tools-body { padding-inline: 11px; max-height: 210px; }
   #agent-app .agent-tools-body button { min-height: 42px; }
 }
+
+/* The guide appears only inside the opened assistant; the workbench stays unchanged. */
+#agent-app .agent-guide { flex: 0 0 auto; padding: 10px 14px; border-bottom: 1px solid #d5dedb; background: #f5f8f6; color: #233d35; font: 12px/1.35 system-ui, sans-serif; }
+#agent-app .agent-guide-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+#agent-app .agent-guide-heading strong { font-size: 13px; }
+#agent-app .agent-guide-heading span { color: #485e56; }
+#agent-app .agent-guide p { margin: 5px 0; }
+#agent-app .agent-guide-actions { display: flex; gap: 8px; }
+#agent-app .agent-guide-actions button { min-height: 36px; padding: 6px 10px; border: 1px solid #315d4e; border-radius: 5px; background: #315d4e; color: white; font: inherit; font-weight: 600; }
+#agent-app .agent-guide-actions button:disabled { background: #e4e9e6; border-color: #9baaa3; color: #52635b; cursor: default; }
+#agent-app .agent-guide-links { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; }
+#agent-app .agent-guide-links button, #agent-app .agent-guide-links a { background: transparent; border: 0; padding: 3px 0; color: #254f40; font: inherit; text-decoration: underline; cursor: pointer; }
+#agent-app .agent-guide :focus-visible { outline: 3px solid #254f40; outline-offset: 3px; }
+@media (max-width: 760px) {
+  #agent-app .agent-guide { padding: 8px 11px; }
+  #agent-app .agent-guide-actions button { min-height: 44px; flex: 1; }
+  #agent-app .agent-guide-links { gap: 1px 12px; }
+  #agent-app .agent-guide-links button, #agent-app .agent-guide-links a { min-height: 24px; }
+}
