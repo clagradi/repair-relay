@@ -36,17 +36,27 @@ rm "$relay_modelfile"
 
 ## Visible browser chat
 
+The chat now offers these exact frozen prompts as two explicit visitor actions. The second button requires a successful ticket-read receipt from the current conversation and current workbench version. A fresh scenario, reset or changed record requires a new read. No request runs merely by opening the assistant. Each click uses the native chat and the visitor’s configured provider; normal provider charges may apply. Both prompts request inspection or a proposal only. The workbench record remains authoritative if a model takes a different action; these controls do not override the runtime or guarantee model compliance.
+
+Without a model, the panel links directly to the two observed replies below and opens the existing **Practice without a key** actions. Those execute real registered tools against fictional providers, with no inference. They do not unlock the conversational second step. `node tests/assistant-guide-browser.mjs` verifies this UI with explicitly scripted responses and actual browser registry calls, including misleading prose, recoverable errors, reset, mobile and axe; it is not additional real-model evidence. The original typed run is retained below for comparison.
+
+**Guided run.** With local Qwen3 4B, [the recorded steps](guided-proof.json) moved from `read` to `proposed` in 22.00 and 21.32 seconds on a shared Mac. Four real model responses returned the same two action receipts and unreserved kit as the typed run. The assistant’s answer agrees with the item, volunteer and time window. No external partner was contacted. This verifies one guided conversation on a local copy. It is not a provider latency estimate.
+
+![The guided chat after two real requests. The record says Proposed, nothing held.](guided-proposal.png)
+
 In the project directory, with Node 22 and the dedicated Ollama server running, run the following. If you have Chromium installed, set `CHROME_EXECUTABLE` to its absolute path and skip the install step for Chromium.
 
 ```sh
 npm ci
 npx playwright install chromium
+node tests/browser-conversation.mjs --guided
+# To test the same chat with typed prompts instead
 node tests/browser-conversation.mjs
 ```
 
-Playwright opens a fresh browser, configures the assistant through its settings, types both prompts and inspects the visible record, action trace and application state. The browser uses port 11979 for Ollama. The script restricts page HTTP requests to the local site and the model endpoint. A new run overwrites the local screenshots and JSON in `artifacts/conversation/`. Review the replies alongside the record.
+Playwright opens a fresh browser, configures the assistant through its settings, types both prompts and inspects the visible record, action trace and application state. The browser uses port 11979 for Ollama. The script restricts page HTTP requests to the local site and the model endpoint. A new run overwrites its own local screenshots and JSON in `artifacts/guided-conversation/` or `artifacts/conversation/`. Review the replies alongside the record.
 
-In [one observed run](browser-conversation.json) on application commit [f521f9e](https://github.com/clagradi/repair-relay/commit/f521f9ee1a7b1aace63d1ad491369b09fd2960fa), four model requests produced two tool calls, with no browser errors or blocked requests.
+In [the typed run](browser-conversation.json) on application commit [f521f9e](https://github.com/clagradi/repair-relay/commit/f521f9ee1a7b1aace63d1ad491369b09fd2960fa), four model requests produced two tool calls, with no browser errors or blocked requests.
 
 | Turn | Actual action | Visible record | Wall time |
 | --- | --- | --- | ---: |

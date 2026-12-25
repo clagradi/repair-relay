@@ -1,5 +1,6 @@
 import { App, reviewKit } from './app.js';
 import { mountWorkbenchRecord } from './assistant-state.js';
+import { mountConversationGuide } from './assistant-guide.js';
 
 export class AssistantMount {
   static async start() {
@@ -10,6 +11,7 @@ export class AssistantMount {
       const {engine,trace} = await boot('#agent-app',{originUrl:base,sandboxWorkerUrl:new URL('runtime/sandbox-worker.js',base).href});
       AssistantMount.engine=engine;
       mountWorkbenchRecord(engine);
+      mountConversationGuide(engine,trace);
       const defaultReview=engine.onActionConfirm;
       engine.onActionConfirm=async items=>{
         if (items.length===1 && items[0].action==='confirm_demo_session' && items[0].origin===location.origin) return reviewKit(items[0].arguments);

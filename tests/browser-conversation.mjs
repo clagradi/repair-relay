@@ -13,7 +13,8 @@ const tags = await fetch(endpoint + '/api/tags', {
 }).then(r => r.json());
 const details = tags.models.find(m => m.name === model);
 assert.ok(details, 'Preinstall the documented model on the isolated local server.');
-const out = new URL('../artifacts/conversation/', import.meta.url);
+const guided = process.argv.includes('--guided');
+const out = new URL(guided ? '../artifacts/guided-conversation/' : '../artifacts/conversation/', import.meta.url);
 await mkdir(out, { recursive: true });
 
 const browser = await chromium.launch({
@@ -58,9 +59,13 @@ try {
 
   for (const prompt of protocol.prompts) {
     const start = await page.evaluate(() => window.RepairRelay.agent.trace.events.length);
-    await page.locator('#ns-input').fill(prompt);
+    const button = guided ? (turns.length ? '#agent-guide-propose' : '#agent-guide-read') : '#ns-send';
+    if (guided) {
+      assert.equal(await page.locator('#agent-guide-propose').isEnabled(), !!turns.length);
+      assert.equal(await page.locator(button).isEnabled(), true);
+    } else await page.locator('#ns-input').fill(prompt);
     const clock = performance.now();
-    await page.locator('#ns-send').click();
+    await page.locator(button).click();
     await page.waitForFunction(pos => window.RepairRelay.agent.trace.events.slice(pos)
       .some(e => e.kind === 'run' && e.phase === 'end'), start, { timeout: 125000 });
     const data = await page.evaluate(pos => {
@@ -77,11 +82,17 @@ try {
       };
     }, start);
     data.seconds = Math.round((performance.now() - clock) / 10) / 100;
+    if (guided) {
+      data.guide = await page.locator('.agent-guide').getAttribute('data-step');
+      assert.equal(data.guide, turns.length ? 'proposed' : 'read');
+      const sent = page.locator('#ns-msgs').getByText(prompt, {exact: true});
+      assert.ok(await sent.count() > 0, 'The same spoken request must be visible in chat.');
+    }
     turns.push(data);
     console.log(data.state, data.visibleRecord, data.tools, data.seconds);
     await page.locator('#agent-app .ns-chat').screenshot({ path: new URL('chat-' + turns.length + '.png', out).pathname });
     await writeFile(new URL('results.json', out), JSON.stringify({
-      model, digest: details.digest, recorded: new Date().toISOString(),
+      model, guided, digest: details.digest, recorded: new Date().toISOString(),
       turns, network: { modelRequests, blocked }, errors,
     }, null, 2));
   }

@@ -21,6 +21,8 @@ Open `http://127.0.0.1:4173/repair-relay/`. Use `npm start -- --port 4183` for a
 
 The workbench runs without an AI account. Open **Work with the repair agent** for free-form requests. The official Cognizant runtime uses the model and credentials chosen in its settings. Chat content and the demo records read by the agent reach that model provider. A provider may charge for use. No model key is included in this repository.
 
+Inside the opened chat, **Start with two requests** offers the two [recorded conversation prompts](docs/two-turn.md#visible-browser-chat). Each click sends one request to your configured model. A current tool receipt unlocks the second request; model prose cannot. Without a model, the same panel links to the recorded replies and offers real registered actions without AI.
+
 ## Try the important cases
 
 | Situation | What to try | Observable outcome |
@@ -82,7 +84,7 @@ The browser suite uses Playwright with a separate, temporary browser context. By
 
 It checks the five scenarios, review cancellation, confirmation, downloadable receipts, hold expiry, a changing offer, one actual cross-origin provider read, desktop/mobile layout and axe WCAG A/AA checks. The assistant suite also exercises registered actions without a model, verifies the record throughout the reservation lifecycle and checks that it remains visible while the message field has focus on mobile. Evidence is written under `artifacts/`, which is ignored by Git.
 
-**Real local inference has been verified for the ticket reader.** The original Cognizant streaming client and runner used a local Qwen2.5 1.5B model to read the actual ticket and answer Orbit 02, revision B, DIAL-B. The browser test applied the model through the real settings UI and received the correct response. Free-form kit search remains unreliable with this small model. One run invoked both real tools but incorrectly described a proposed kit as held. The authoritative workbench record and reviewed confirmation remain visible independently of those answers. See [the setup, observed results and limitations](docs/local-model.md).
+**Real local inference has been verified for the ticket reader and proposal steps.** The original Cognizant streaming client and runner used a local Qwen2.5 1.5B model to read the actual ticket and answer Orbit 02, revision B, DIAL-B. The browser test applied the model through the real settings UI and received the correct response. Free-form kit search remains unreliable with this small model. One run invoked both real tools but incorrectly described a proposed kit as held. The authoritative workbench record and reviewed confirmation remain visible independently of those answers. See [the setup, observed results and limitations](docs/local-model.md).
 
 With the documented loopback Ollama model running, `node tests/assistant-browser.mjs --live` repeats the actual browser inference. It uses a fresh temporary browser context and sends only the fictional demo ticket to that local model. No real provider reservation was tested.
 
