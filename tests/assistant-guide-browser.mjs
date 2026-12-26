@@ -72,7 +72,9 @@ try {
   assert.equal(await step(),'read');
   assert.equal(await page.locator('#agent-guide-propose').isDisabled(),false);
   assert.match(await page.locator('#agent-record-title').textContent(),/No kit proposed/);
-  await page.locator('#agent-guide-propose').click();await idle();
+  await page.locator('#agent-guide-propose').click();
+  await page.locator('#write-dialog[open]').waitFor();
+  await page.getByRole('button',{name:'Allow action',exact:true}).click();await idle();
   assert.equal(await step(),'proposed');
   assert.match(await page.locator('#agent-guide-status').textContent(),/nothing held/);
   const state=await page.evaluate(()=>window.RepairRelay.App.page.snapshot());

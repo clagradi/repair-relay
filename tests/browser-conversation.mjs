@@ -66,6 +66,11 @@ try {
     } else await page.locator('#ns-input').fill(prompt);
     const clock = performance.now();
     await page.locator(button).click();
+    if (turns.length) {
+      await page.locator('#write-dialog[open]').waitFor({timeout:125000});
+      assert.match(await page.locator('#write-details').innerText(),/find_complete_kit/);
+      await page.getByRole('button',{name:'Allow action',exact:true}).click();
+    }
     await page.waitForFunction(pos => window.RepairRelay.agent.trace.events.slice(pos)
       .some(e => e.kind === 'run' && e.phase === 'end'), start, { timeout: 125000 });
     const data = await page.evaluate(pos => {

@@ -22,7 +22,8 @@ page.on('request', request => {
 const state = () => page.evaluate(() => window.RepairRelay.App.page.snapshot());
 const waitState = value => page.waitForFunction(value => window.RepairRelay.App.page.snapshot().state === value, value);
 const waitIdle = () => page.locator('#agent-read-tool').waitFor({state: 'visible'}).then(() => page.waitForFunction(() => !document.querySelector('#agent-read-tool').disabled));
-const next = async value => {await page.locator('#agent-next-tool').click(); await waitState(value); await waitIdle();};
+const acceptWrite = async () => {await page.locator('#write-dialog[open]').waitFor();await page.getByRole('button',{name:'Allow action',exact:true}).click();};
+const next = async value => {const tool=await page.locator('#agent-next-tool').getAttribute('data-tool');await page.locator('#agent-next-tool').click();if (['find_complete_kit','hold_complete_kit','release_demo_kit'].includes(tool)) await acceptWrite();await waitState(value);await waitIdle();};
 const openAgent = async () => {
   await page.locator('#agent-panel > summary').click();
   await page.waitForFunction(() => window.RepairRelay.agent?.engine && document.querySelector('.agent-record'));
@@ -63,7 +64,7 @@ try {
   assert.equal(confirmed.receipt.bookings.length, 3);
   assert.match(await page.locator('#agent-record-title').textContent(), /Confirmed demo session/);
   assert.ok((await page.locator('#agent-record-detail').textContent()).includes(confirmed.receipt.reference));
-  await page.locator('#agent-release-tool').click(); await waitState('cancelled'); await waitIdle();
+  await page.locator('#agent-release-tool').click(); await acceptWrite(); await waitState('cancelled'); await waitIdle();
   assert.match(await page.locator('#agent-record-title').textContent(), /Released · no active reservations/);
   evidence.push('Registered tools perform read, proposal, hold, cancelled review, confirmation and release with actual receipts, without a model.');
   await next('ready'); await next('held');

@@ -8,6 +8,12 @@ The demonstration solves a small but costly coordination problem. A repair appoi
 
 **All providers, people, devices, stock and reservations in this repository are fictional.** The reservation coordinator runs in the current browser tab. It does not book a real service, diagnose a real appliance or process payments. Reloading resets the simulation.
 
+## One dial, two invitations
+
+[Open the Saturday Desk](https://repair-relay-desk.vercel.app/) on a separate domain. Choose **Check both slots**. Both sessions have a part, a tool and a volunteer. The two matches rely on the same physical dial. Move the part from 10:00 to 11:00, then try one extra dial. The first move changes who could come. Only the second increases capacity.
+
+The desk requests the ticket and the three catalogues in parallel using the original runtime. It reads through the publishing sites’ action bridges and computes the joint schedule in its own tab. Four matching public receipts are required. No private plan, browser credential, model call or reservation crosses over. [Reproduce the two-site check](desk/README.md).
+
 ## Run locally
 
 Node.js 22 or later is required. The published application has no framework or production package dependency. Fonts, illustrations and the official agent runtime are included locally.
@@ -31,7 +37,7 @@ Inside the opened chat, **Start with two requests** offers the two [recorded con
 | Same lamp. Wrong part. | Find a kit | Revision A is refused for the revision B device |
 | A tool disappears | Find, then hold | The toolkit is withdrawn during reservation, earlier holds are released, then the later slot can be planned |
 | No shared time | Find a kit | Individually available resources never form a complete kit |
-| A missing detail | Find a kit | The app asks for the device revision and reserves nothing |
+| A missing detail | Find a kit, compare the code on the lamp base, then submit A or B | A conflicting transcription leaves the record unchanged. The matching revision allows a new proposal |
 | Expired hold | Wait five minutes after holding | The resources are released and confirmation is refused |
 
 The **Repair record** exposes the outcome of each step. **Why this kit fits** shows the exact matching rules. The record download contains the ticket, rules, events and any demonstration reservation references. It contains no model credentials.
@@ -77,6 +83,8 @@ npm test
 npm run test:browser
 node tests/assistant-browser.mjs
 node tests/assistant-guide-browser.mjs
+node tests/iteration26-browser.mjs
+node tests/desk-browser.mjs
 node tests/drill-browser.mjs
 node scripts/drill.mjs
 ```
@@ -96,6 +104,8 @@ It checks the five scenarios, review cancellation, confirmation, downloadable re
 **Real local inference has been verified for the ticket reader and proposal steps.** The original Cognizant streaming client and runner used a local Qwen2.5 1.5B model to read the actual ticket and answer Orbit 02, revision B, DIAL-B. The browser test applied the model through the real settings UI and received the correct response. Free-form kit search remains unreliable with this small model. One run invoked both real tools but incorrectly described a proposed kit as held. The authoritative workbench record and reviewed confirmation remain visible independently of those answers. See [the setup, observed results and limitations](docs/local-model.md).
 
 With the documented loopback Ollama model running, `node tests/assistant-browser.mjs --live` repeats the actual browser inference. It uses a fresh temporary browser context and sends only the fictional demo ticket to that local model. No real provider reservation was tested.
+
+[The guided approval run](docs/guided-reviewed.json) used four real responses from a local Qwen3 4B model. A reviewed proposal returned DIAL-B, a Torx T8 set and Jules at 10:00. No hold followed. [See the record](docs/guided-reviewed.png).
 
 [Two requests in the browser chat](docs/two-turn.md#visible-browser-chat) took Qwen3 4B from a ticket to a compatible proposal. [See the screen](docs/kit-proposal.png) or [inspect the tool trace](docs/browser-conversation.json). A [separate Node check](docs/two-turn.md#node-observations) also covers a wrong part and incompatible slots. No real reservations were made.
 

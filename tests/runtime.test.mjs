@@ -7,6 +7,7 @@ import {buildToolTable,dispatchToolCall,runAgent} from '../runtime/runner.js';
 import {TraceBus} from '../runtime/trace.js';
 import {ScriptedModel} from './scripted_model.mjs';
 import {App} from '../app.js';
+import {installWriteReview} from '../action-policy.js';
 import {registerActions} from '../site-actions.js';
 import {registerActions as registerPublic} from '../bridge/bridge-actions.js';
 import {createDemo} from '../lib/engine.mjs';
@@ -69,4 +70,15 @@ test('Public bridge reads omit the current visitor hold and reservation referenc
   const publicState=await definitions[0].execute();
   assert.equal(publicState.visibility,'public-baseline-only');assert.equal(JSON.stringify(publicState).includes(App.page.leaseId),false);
   assert.equal('leaseId' in publicState,false);assert.equal('events' in publicState,false);
+});
+
+test('Application policy adds reversible-write consent at the actual upstream dispatch boundary',async()=>{
+  let upstreamPrompts=0;
+  const raw=await setup({confirm:async()=>{upstreamPrompts++;return false;}});
+  const rawResult=await dispatchToolCall(raw.ctx,await tool(raw.ctx,'find_complete_kit'),{},null,[]);
+  assert.equal(rawResult.status,'succeeded');assert.equal(upstreamPrompts,0,'Pinned upstream auto-approves reversible writes');
+  const guarded=await setup();let reviewed;
+  installWriteReview(guarded.ctx.actions,async items=>{reviewed=items;return false;});
+  const denied=await dispatchToolCall(guarded.ctx,await tool(guarded.ctx,'find_complete_kit'),{},null,[]);
+  assert.equal(denied.status,'cancelled');assert.equal(App.page.state,'draft');assert.equal(reviewed[0].action,'find_complete_kit');
 });

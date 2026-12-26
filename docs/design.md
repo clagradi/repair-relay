@@ -20,3 +20,9 @@ Colour accompanies written state labels and icons. The matching rules, provider 
 The mobile layout moves the compact device ticket above the kit. Native selects, native dialogs, labelled controls, a skip link, focus styles and a keyboard-focusable scrolling record support keyboard and screen-reader access.
 
 The AI assistant is a separate expandable workflow with explicit provider settings. Its optional status does not prevent the main workbench from operating.
+
+The first screen offers a manual runtime inspection alongside the lost-reply drill. The inspection uses the pinned official loader to fetch three exact provider networks, then the official action registry and bridges to read their catalogues. It labels this as manual execution without inference, and shows the returned receipts and source files. The conversational BYOK workflow remains separate.
+
+An unknown revision opens a human transcription form with the fictional label as its source. A mismatched transcription cannot alter the ticket; the part code is resolved from the provider catalogue. No agent tool can fill in or guess that observation. Plans are invalidated when the ticket changes or resources are released. Matching checks from an invalidated plan are labelled historical rather than current.
+
+The application wraps the official registry's execution boundary to request consent for every reversible write. The dialog shows the destination and exact arguments; decline returns cancellation before execution. Irreversible confirmation retains the specific kit-review dialog. Vendored runtime files remain unchanged.
