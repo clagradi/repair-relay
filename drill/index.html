@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244c55">
+  <meta name="description" content="See what a booking agent can honestly confirm when the connection drops. Run the Repair Relay connectors locally and compare two possible outcomes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; font-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Did the booking go through? · Repair Relay</title>
+  <link rel="icon" href="../assets/relay-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="drill.css">
+  <script type="module" src="view.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#compare">Skip to the experiment</a>
+  <header class="topbar wrap">
+    <a class="brand" href="../"><img src="../assets/relay-mark.svg" width="34" height="34" alt="">Repair Relay</a>
+    <a class="back" href="../#record">← Workbench</a>
+  </header>
+  <main class="wrap">
+    <section class="lead">
+      <div>
+        <p class="kicker">Booking drill &nbsp; / &nbsp; Orbit 02</p>
+        <h1>Did the booking go through?</h1>
+      </div>
+      <p>The tool library saves a booking, but the reply never arrives. The agent tries to release the entire kit. Then the connection drops again.</p>
+    </section>
+    <div id="compare">
+      <section class="comparison" aria-labelledby="outcome-title">
+        <div class="band">
+          <h2 id="outcome-title">Where did the release get lost?</h2>
+          <div class="buttons" role="group" aria-label="Choose a release failure">
+            <button type="button" class="where" data-at="undelivered" aria-pressed="true">Before delivery</button>
+            <button type="button" class="where" data-at="lost" aria-pressed="false">On the way back</button>
+          </div>
+        </div>
+        <div class="recording">
+          <div class="caller">
+            <p class="kicker">What the agent knows</p>
+            <p class="report" id="known">Checking the kit…</p>
+            <p class="sub" id="decision"></p>
+          </div>
+          <div class="stores">
+            <div class="subhead"><h3>Inside the three providers</h3><span>Visible to this test only</span></div>
+            <div class="ledgers" id="states"></div>
+            <p id="actual"></p>
+          </div>
+        </div>
+        <div class="foot">
+          <button type="button" class="action" id="try">Retry the release <span aria-hidden="true">→</span></button>
+          <p id="why"></p>
+        </div>
+        <p role="status" id="status" class="drill-only"></p>
+      </section>
+      <section class="details" aria-labelledby="timeline-heading">
+        <div class="subhead">
+          <h2 id="timeline-heading">The provider record</h2>
+          <label class="picker">Follow <select id="connector">
+            <option value="parts">Parts bank</option>
+            <option value="tools" selected>Tool library</option>
+            <option value="volunteers">Repair café</option>
+          </select></label>
+        </div>
+        <ol id="timeline"></ol>
+      </section>
+    </div>
+    <aside class="matrix">
+      <div class="prompt">
+        <p class="kicker">For builders &nbsp; / &nbsp; MIT</p>
+        <h2>Stress-test the whole kit.</h2>
+        <p>Run a clean booking, 30 single failures and 180 double failures against fresh in-memory providers. Each case checks the agent’s answer against independent provider records.</p>
+        <p><a href="https://github.com/clagradi/repair-relay/blob/main/docs/booking-drill.md">How to use it with your own test connectors ↗</a></p>
+      </div>
+      <div class="run">
+        <button type="button" id="matrix-run" class="action">Run all 211 cases</button>
+        <p role="status" id="summary">This tab runs the same coordinator as the workbench, with separate fictional data. No model or account needed.</p>
+        <button type="button" id="export" hidden>Download results as JSON ↓</button>
+      </div>
+    </aside>
+    <noscript>Enable JavaScript to run the local simulation.</noscript>
+  </main>
+  <footer class="wrap bottom">
+    <span>All providers are simulated. No live bookings or calls.</span>
+    <a href="https://github.com/clagradi/repair-relay/tree/main/drill">View source ↗</a>
+  </footer>
+</body>
+</html>
