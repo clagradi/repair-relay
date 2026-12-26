@@ -137,7 +137,7 @@ if (typeof document !== 'undefined') {
   });
   $('#reset-demo').addEventListener('click',async()=>{
     if (App.page.busy) return;
-    if (App.page.leaseId) await App.page.release();
+    if (App.page.leaseId && !(await App.page.release()).ok) return;
     await loadScenario('ready');
   });
   $('#about-demo').addEventListener('click',()=>$('#about-dialog').showModal());

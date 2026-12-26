@@ -1,6 +1,6 @@
 # Repair Relay
 
-[Try the live workbench](https://clagradi.github.io/repair-relay/) · [Agent manifest](https://clagradi.github.io/repair-relay/agent-manifest.json) · [Local model test](docs/local-model.md)
+[Try the live workbench](https://clagradi.github.io/repair-relay/) · [Agent manifest](https://clagradi.github.io/repair-relay/agent-manifest.json) · [Local model test](docs/local-model.md) · [Run the booking drill](https://clagradi.github.io/repair-relay/drill/)
 
 Get the matching replacement part, a borrowed tool and an assembly volunteer to the same repair table. Repair Relay is an English-language, browser-executable prototype for the Open Agentic Web Challenge.
 
@@ -36,6 +36,12 @@ Inside the opened chat, **Start with two requests** offers the two [recorded con
 
 The **Repair record** exposes the outcome of each step. **Why this kit fits** shows the exact matching rules. The record download contains the ticket, rules, events and any demonstration reservation references. It contains no model credentials.
 
+## What if a confirmation gets lost?
+
+[Drop the connection](https://clagradi.github.io/repair-relay/drill/) on either side of the tool library. The agent sees the same error both times. You can inspect the provider stores to see why it must not offer a fresh kit yet. Retry the release, then run all 211 cases in the browser.
+
+The [reusable MIT test harness](docs/booking-drill.md) runs against disposable in-memory providers. Of 30 deliberately broken exchanges, the earlier coordinator reported 12 unsupported confirmations. The current version reported zero in that set. Try your own fakes with a [single ES module](drill/faults.mjs). No account, package install or model needed.
+
 ## Open Agentic Web implementation
 
 The [official Cognizant agentic-web implementation](https://github.com/cognizant-ai-labs/agentic-web) is vendored at commit `2775370b561495317472a1edaf879d1dbf28f353`. Its browser runtime is copied unchanged under `runtime/` and each provider. Its compiler creates the network JSON, discovery files and action bridge pages.
@@ -70,6 +76,9 @@ npm run check
 npm test
 npm run test:browser
 node tests/assistant-browser.mjs
+node tests/assistant-guide-browser.mjs
+node tests/drill-browser.mjs
+node scripts/drill.mjs
 ```
 
 `build` regenerates four HOCON sources, their manifests and discovery files using the official compiler. `check` checks the same bundle without rewriting it. To target another production address use `npm run build -- --base https://your-host.example/repair-relay/` and pass the same base to `check`.
@@ -78,7 +87,7 @@ The compiler emits one advisory per network because the optional `cruse` generat
 
 The upstream runtime documents additional limits in `runtime/README.md`. In particular, an unresponsive peer can leave a request waiting. Its optional agent conversation is not a background monitor, and it does not survive closing the tab. Those runtime behaviours have not been redesigned here.
 
-Local verification on 25 December 2026 covered 17 domain tests, three workbench status tests and eight tests against the actual action registry, validator and agent runner. Scripted model responses drive those integration tests. They do not measure model reasoning quality.
+Local verification on 25–26 December 2026 covered kit matching, provider acknowledgements, fault recovery, the workbench record, the guided conversation and the actual action registry, validator and agent runner. Scripted model responses drive those integration tests. They do not measure model reasoning quality.
 
 The browser suite uses Playwright with a separate, temporary browser context. By default it launches macOS Chrome from `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`. Set `CHROME_EXECUTABLE` to another Chromium executable when needed. It never uses the signed-in browser profile.
 

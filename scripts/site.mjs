@@ -5,7 +5,7 @@ import {resolve,relative} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const entries = [
   '.nojekyll','.well-known','LICENSE','NOTICE','agent-manifest.json','agent-mcp.json',
-  'app.js','assets','assistant-state.js','assistant-guide.js','assistant.css','bridge','deployment.json',
+  'app.js','assets','assistant-state.js','assistant-guide.js','assistant.css','bridge','deployment.json','drill',
   'index.html','lib','links.json','providers','repair_relay.hocon','repair_relay.network.json',
   'runtime','site-actions.js','site.js','styles.css'
 ];
