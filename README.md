@@ -8,6 +8,10 @@ The demonstration solves a small but costly coordination problem. A repair appoi
 
 **All providers, people, devices, stock and reservations in this repository are fictional.** The reservation coordinator runs in the current browser tab. It does not book a real service, diagnose a real appliance or process payments. Reloading resets the simulation.
 
+## When the toolkit goes missing
+
+[Try the guided repair](https://clagradi.github.io/repair-relay/#chain-reaction). Ask for the 10:00 kit. Watch the dial return to Moss when the tool library pulls its offer. Look for a later slot and read the three holds before you decide whether to confirm. The guide uses the same workbench, provider records and review dialog as the manual route. No model or account needed. Exit at any point to keep the current ticket.
+
 ## One dial, two invitations
 
 [Open the Saturday Desk](https://repair-relay-desk.vercel.app/) on a separate domain. Choose **Check both slots**. Both sessions have a part, a tool and a volunteer. The two matches rely on the same physical dial. Move the part from 10:00 to 11:00, then try one extra dial. The first move changes who could come. Only the second increases capacity.
