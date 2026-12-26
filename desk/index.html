@@ -91,6 +91,23 @@
       <pre id="details" tabindex="0">Run the check to see the records.</pre>
     </details>
   </section>
+  <section class="delegation" aria-labelledby="delegate-title">
+    <p class="label">Optional · public catalogue only</p>
+    <h2 id="delegate-title">Ask the parts bank</h2>
+    <p>A model can ask Moss Parts Bank why one dial cannot fix both lamps. You approve the request before the bank is contacted. This answer stays separate from the four-read capacity check.</p>
+    <button id="open-agent" type="button" aria-expanded="false" aria-controls="desk-agent-panel">Open the optional assistant</button>
+    <p id="delegate-status" class="small" role="status">A configured model is needed only for this optional conversation. Nothing is reserved.</p>
+    <div id="desk-agent-panel" hidden>
+      <p class="small">Your chosen model receives this conversation and the public catalogue. No model key is sent to the parts bank. A local Ollama model needs no account; a hosted model may charge. <a href="https://github.com/clagradi/repair-relay/blob/main/docs/desk-delegation.md">Local setup and evidence</a>.</p>
+      <button id="ask-parts" type="button" disabled>Ask about the shared dial</button>
+      <div id="desk-agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="page"><span>Independent desk for a fictional repair café</span><a href="https://github.com/clagradi/repair-relay/tree/main/desk">Read the source ↗</a></footer>
 </body></html>

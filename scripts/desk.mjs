@@ -20,9 +20,15 @@ export async function buildDesk({publisher=publicBase,folder='desk'}={}) {
     await cp(resolve(root,name),resolve(out,name),{recursive:true});
   }
   const peers = ['repair_relay','providers/parts/parts_supply','providers/tools/tools_supply','providers/volunteers/volunteers_supply'];
+  const {readFile}=await import('node:fs/promises');
+  const network=JSON.parse(await readFile(resolve(root,'desk/desk.network.json'),'utf8'));
+  const partsNetwork=new URL(peers[1],base).href;
+  network.tools[0].tools=[partsNetwork];
+  network.link_labels={[partsNetwork]:'Moss Parts Bank'};
+  await writeFile(resolve(out,'desk.network.json'),JSON.stringify(network,null,2)+'\n');
   const manifest={
     brand:'The Saturday Desk',
-    networks:[{name:'desk',front_man:'desk_agent',hocon:'./desk.network.json',description:'Read the published repair ticket and three catalogues to check capacity at one fictional repair table.'}],
+    networks:[{name:'desk',front_man:'desk_agent',hocon:'./desk.network.json',description:'Optional public parts question. The four-read capacity check remains separate. No reservations.'}],
     // The upstream loader requires the caller's own model route even to
     // compile a peer. Manual reads never invoke it or supply credentials.
     llm_router:{base_url:'https://api.otari.ai/api/v1',mock:false},

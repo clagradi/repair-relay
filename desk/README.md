@@ -20,6 +20,12 @@ The independent planner uses the example ticket from `get_repair_state` and the 
 
 The solver enumerates assignments for the two named Saturday shifts. The café has one table. Each session consumes one compatible part permanently. A tool or volunteer can serve another shift when listed for both. The counterfactual adds one unit of an existing compatible part in memory. This is a deliberately bounded example, with no claim of estimating actual demand.
 
+## Optional model delegation
+
+**Open the optional assistant** starts the normal browser SDK only after that click. Opening it makes no model request and does not contact a publisher. After configuring a model, **Ask about the shared dial** sends a public parts question through the native chat. The model may select the single published `parts_supply` network; the SDK asks for consent before fetching it. Its only website tool reads the fictional public catalogue. Declining keeps the publisher untouched for this conversation.
+
+The model's answer cannot fill the capacity report or replace any of its four receipts. The regular check still needs no model or account. The assistant uses the visitor's selected router and model for both agents; no model key is sent to the publisher. [Local Qwen setup and the limits of the recorded test](../docs/desk-delegation.md).
+
 ## Reproduce the checks
 
 - `node --test tests/capacity.test.mjs` compares the solver against an independent enumeration over 2,304 inventory combinations, including constrained matches.

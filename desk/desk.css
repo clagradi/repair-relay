@@ -105,3 +105,21 @@ footer{padding:24px 0 34px;color:var(--dim);font-size:13px}
 .print:not([data-filled~="sat-1000"]) .morning,.print:not([data-filled~="sat-1100"]) .noon{display:none}
 @media(min-width:651px){.lead{text-wrap:pretty}}
 @media print{header,.check button,#extra,#switch,.print,.paper details,footer{display:none!important}.page{width:100%}.intro{display:block}.lead{max-width:unset}.check,.check .small{color:var(--ink)}h1{font-size:38px}#receipts{break-inside:avoid}}
+.delegation{border-top:2px solid var(--ink);margin-top:32px;padding-top:22px}
+.delegation>h2{margin:5px 0 10px}
+.delegation>p{max-width:76ch}
+.delegation>button{margin:16px 0 10px}
+#desk-agent-panel{margin-top:16px;min-width:0}
+#desk-agent-panel>p{margin-bottom:14px;max-width:80ch}
+#ask-parts{margin-bottom:14px;background:var(--yellow);color:var(--ink);border:1px solid var(--ink)}
+#desk-agent-app{--ns-font:Plex,Arial,sans-serif;--ns-primary:#103f40;--ns-bg:#fffef9;--ns-fg:#103f40;--ns-border:#9eb3a7;--ns-muted:#3f605d;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#desk-agent-app [data-ns-slot="chat"]{height:480px;margin-block:12px}
+#desk-agent-app [data-ns-slot="agents"]{height:auto;max-height:300px;overflow:auto;margin-bottom:12px}
+#desk-agent-app .ns-header{flex-wrap:wrap}
+#desk-agent-app .ns-title{font-size:16px}
+#desk-agent-app .ns-inputbar{flex-wrap:wrap}
+#desk-agent-app .ns-input{min-width:130px;flex-basis:160px}
+#desk-agent-app .ns-msg{max-width:100%;overflow-wrap:anywhere}
+#desk-agent-app .ns-settings-body input,#desk-agent-app .ns-settings-body select{max-width:100%;min-width:0}
+@media(max-width:650px){#desk-agent-app [data-ns-slot="chat"]{height:480px}#open-agent,#ask-parts{width:100%}#desk-agent-app .ns-consent-actions{flex-wrap:wrap}#desk-agent-app .ns-header .ns-breadcrumb{max-width:100%;overflow-wrap:anywhere}}
+@media print{.delegation{display:none!important}}

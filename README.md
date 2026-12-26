@@ -14,6 +14,8 @@ The demonstration solves a small but costly coordination problem. A repair appoi
 
 The desk requests the ticket and the three catalogues in parallel using the original runtime. It reads through the publishing sites’ action bridges and computes the joint schedule in its own tab. Four matching public receipts are required. No private plan, browser credential, model call or reservation crosses over. [Reproduce the two-site check](desk/README.md).
 
+For a separate experiment, choose **Open the optional assistant** on the Desk. With a model configured, ask the parts bank whether it has enough dials for both visitors. The model can ask for one read-only delegation. Declining keeps the publisher out of the conversation. The answer cannot change capacity. [See the Qwen3 4B run, consent refusal and unavailable catalogue](docs/desk-delegation.md).
+
 ## Run locally
 
 Node.js 22 or later is required. The published application has no framework or production package dependency. Fonts, illustrations and the official agent runtime are included locally.

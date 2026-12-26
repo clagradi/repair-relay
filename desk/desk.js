@@ -115,3 +115,52 @@ async function start(){
 }
 $('run').addEventListener('click',start);
 $('again').addEventListener('click',start);
+
+// Boot the normal SDK only after an explicit gesture. Its own settings, send
+// handler and consent card own all inference and partner calls. Neither model
+// text nor this independent conversation can change the capacity report.
+let agent;
+$('open-agent').addEventListener('click',async()=>{
+  const button=$('open-agent');
+  if(agent){
+    if(document.querySelector('#desk-agent-app .ns-inputbar')?.dataset.turnActive==='true'){
+      $('delegate-status').textContent='Finish or stop the current conversation before closing the assistant.';
+      $('ns-input').focus({preventScroll:true});
+      return;
+    }
+    const open=$('desk-agent-panel').hidden;
+    $('desk-agent-panel').hidden=!open;
+    button.setAttribute('aria-expanded',String(open));
+    button.textContent=open?'Close the optional assistant':'Open the optional assistant';
+    return;
+  }
+  button.disabled=true;
+  $('delegate-status').textContent='Opening the optional assistant. No model request has been sent.';
+  $('desk-agent-panel').hidden=false;
+  button.setAttribute('aria-expanded','true');
+  try{
+    const {boot}=await import('./runtime/index.js');
+    agent=await boot('#desk-agent-app');
+    // The host gives the SDK's scrolling conversation keyboard access without
+    // changing the shared runtime or using model output to build page markup.
+    $('ns-msgs').tabIndex=0;
+    $('ns-msgs').setAttribute('role','region');
+    $('ns-msgs').setAttribute('aria-label','Parts bank conversation');
+    window.SaturdayDesk={agent};
+    $('ask-parts').disabled=false;
+    $('delegate-status').textContent='Optional answer only. The capacity report still requires four public receipts.';
+    button.textContent='Close the optional assistant';
+    $('ns-input').focus({preventScroll:true});
+  }catch{
+    $('desk-agent-panel').hidden=true;
+    button.setAttribute('aria-expanded','false');
+    $('delegate-status').textContent='The optional assistant could not open. The four-read check is still available.';
+  }finally{button.disabled=false;}
+});
+$('ask-parts').addEventListener('click',()=>{
+  if(!agent || $('ns-send').disabled)return;
+  const input=$('ns-input');
+  input.value='Please ask Moss Parts Bank which public replacement dial matches Orbit 02 revision B, how many it has, and whether that is enough to repair two lamps. Just inspect the public catalogue; do not reserve or change anything.';
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  $('ns-send').click();
+});

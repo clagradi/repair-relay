@@ -2,11 +2,12 @@
   "metadata": {
     "description": "Read-only capacity check for a fictional repair table."
   },
+  "max_steps": 4,
   "tools": [
     {
       "name": "desk_agent",
       "function": {
-        "description": "Inspect the shared ticket and catalogues through the manual caller.",
+        "description": "Ask the public parts-bank agent about the shared dial. The separate four-read capacity check remains authoritative.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -16,8 +17,8 @@
           }
         }
       },
-      "instructions": "The Saturday Desk only invokes published reads. It never requests a hold or contacts a model.",
-      "tools": []
+      "instructions": "You are the Saturday Desk's optional public-catalogue assistant. For parts questions delegate once to the listed Moss Parts Bank network, which must read its own public catalogue. Pass only the visitor's public parts question; never send private tickets, credentials, conversation history or booking details. Do not invent catalogue facts or answer from memory. From the peer's actual result explain the matching revision, part code and stock, and whether that stock covers two lamps. If consent is declined, the peer fails or there is no usable catalogue, say the optional check is unavailable; never assume availability. All stock is fictional baseline data. You cannot hold, confirm, release or change anything. You do not compute the full desk capacity: only the separate four-receipt capacity check can do that. Keep your answer brief and do not claim a reservation.",
+      "tools": ["https://clagradi.github.io/repair-relay/providers/parts/parts_supply"]
     }
   ]
 }
