@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "description": "Read-only capacity check for a fictional repair table."
+  },
+  "tools": [
+    {
+      "name": "desk_agent",
+      "function": {
+        "description": "Inspect the shared ticket and catalogues through the manual caller.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "The Saturday Desk only invokes published reads. It never requests a hold or contacts a model.",
+      "tools": []
+    }
+  ]
+}

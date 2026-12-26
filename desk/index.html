@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103f40">
+  <meta name="description" content="Check whether a repair table has enough parts to promise two sessions. A read-only companion to Repair Relay.">
+  <title>The Saturday Desk · Repair Relay</title>
+  <link rel="icon" href="assets/relay-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="desk.js"></script>
+</head>
+<body>
+<header><div class="page mast">
+  <div class="identity"><svg viewBox="0 0 42 38" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M4 13V6h34v28H4V12h34M12 0v9m18-9v9"/><path fill="currentColor" d="m21 16 3 5 6 1-4 4 1 5-6-3-6 3 1-5-4-4 6-1z"/></svg>The Saturday Desk</div>
+  <a id="source" href="https://clagradi.github.io/repair-relay/">Repair Relay ↗</a>
+</div></header>
+<main class="page">
+  <section class="intro" aria-labelledby="question">
+    <div>
+      <p class="label kicker">Community repairs <b>/</b> Saturday 9 January 2027</p>
+      <h1 id="question">Can we fix<br> two lamps?</h1>
+      <p class="lead">Two neighbours need the same dial. We have one table and two time slots. Check our suppliers before inviting both people.</p>
+    </div>
+    <svg class="print" viewBox="0 0 512 248" aria-hidden="true">
+      <defs>
+        <pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <path d="M1 0v7" stroke="#154745" stroke-width="2"/>
+        </pattern>
+        <g id="lamp">
+          <path d="m108 60-57 48 36 83m-10 2-38-88 65-53" fill="#fdcf6e" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M102 199c-23-61-153-29-93-105 27-34 46-23 42-82" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="45" cy="106" r="13" fill="#fbf8eb" stroke="currentColor" stroke-width="5"/>
+          <circle cx="45" cy="106" r="4" fill="currentColor"/>
+          <g transform="rotate(-27 122 67)">
+            <circle cx="122" cy="100" r="25" fill="#ffce66" stroke="currentColor" stroke-width="5"/>
+            <rect x="106" y="12" width="32" height="28" rx="8" fill="currentColor"/>
+            <path d="M47 98q0-61 75-69 75 8 75 69Z" fill="var(--shell)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M64 84q7-24 39-35" fill="none" stroke="#fff9eb" stroke-linecap="round" stroke-width="5"/>
+          </g>
+          <path d="M42 183h86l35 18v12H12v-12z" fill="var(--shell)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="95" cy="195" r="12" fill="#fbf8eb" stroke="currentColor" stroke-width="3" stroke-dasharray="4 2"/>
+          <path d="M92 190a6 6 0 0 1 0 11z" fill="currentColor"/>
+          <path d="M9 220h157" stroke="currentColor" stroke-width="4"/>
+        </g>
+      </defs>
+      <path d="M7 221h497" stroke="currentColor" stroke-width="2"/>
+      <use id="early" href="#lamp" x="30"/>
+      <use id="late" href="#lamp" transform="translate(485 0) scale(-1 1)"/>
+      <g class="stock">
+      <circle cx="257" cy="187" r="31" fill="#ffd46d" stroke="currentColor" stroke-width="4"/>
+      <circle cx="257" cy="187" r="21" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m252 174a14 14 0 0 1 0 26z" fill="currentColor"/>
+      <path d="M211 187h-58m12-8-12 8 12 8m138-8h58m-12-8 12 8-12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 3"/>
+      </g>
+      <g class="allocation">
+        <circle class="morning" cx="125" cy="195" r="12" fill="#ffd46d" stroke="currentColor" stroke-width="3"/>
+        <circle class="noon" cx="390" cy="195" r="12" fill="#ffd46d" stroke="currentColor" stroke-width="3"/>
+        <path class="morning" d="m125 194-4-7M202 119l11 9m-29 8 5 15m-26-12-2 17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path class="noon" d="m390 194 4-7M311 119l-11 9m29 8-5 15m26-12 2 17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <g fill="currentColor" font-size="16" font-family="Plex" font-weight="600" text-anchor="middle">
+          <text x="125" y="243">10:00</text><text x="390" y="243">11:00</text>
+        </g>
+      </g>
+    </svg>
+  </section>
+  <section class="check" aria-label="Read the ticket and suppliers">
+    <div>
+      <button id="run" type="button">Check both slots <span aria-hidden="true">→</span></button>
+      <button id="again" type="button" hidden>Read again ↻</button>
+    </div>
+    <div><p id="status" role="status">Read one example ticket and three catalogues from another site.</p><p class="small">Fictional stock. No model or booking.</p></div>
+  </section>
+  <noscript>Enable JavaScript to run the browser tools.</noscript>
+  <section id="answer" hidden aria-labelledby="verdict">
+    <div class="finding">
+      <div><p class="label" id="mode"></p><h2 id="verdict" tabindex="-1"></h2><p id="reason"></p></div>
+      <button id="extra" type="button" aria-pressed="false"></button>
+    </div>
+    <ol id="schedule"></ol>
+    <p id="assumptions" class="small">One table per slot. Tools can return for a later shift. Each dial stays in the lamp it fixes. No private holds are visible.</p>
+    <button id="switch" type="button" hidden>Give the dial to the later slot</button>
+  </section>
+  <section class="paper" aria-labelledby="sources">
+    <div class="strip"><h2 id="sources">Across two sites</h2><p id="count">0 of 4 reads</p></div>
+    <div class="line"><p><b>Reader</b> <span id="caller"></span></p><span aria-hidden="true" class="arrow">←</span><p><b>Publisher</b> <span id="publisher"></span></p></div>
+    <ol id="receipts"><li>Example ticket</li><li>Parts bank</li><li>Tool library</li><li>Repair café</li></ol>
+    <details id="record">
+      <summary>Inspect all read receipts</summary>
+      <p class="small">Cognizant’s browser runtime loads four published networks. Each read runs in a bridge on the publisher’s site. Only a consistent set of four receipts can produce a schedule. The extra dial is a local simulation. It never appears in the receipts.</p>
+      <pre id="details" tabindex="0">Run the check to see the records.</pre>
+    </details>
+  </section>
+</main>
+<footer class="page"><span>Independent desk for a fictional repair café</span><a href="https://github.com/clagradi/repair-relay/tree/main/desk">Read the source ↗</a></footer>
+</body></html>
