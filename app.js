@@ -1,6 +1,7 @@
 import { createDemo, RepairCoordinator } from './lib/engine.mjs';
 import { DemoProvider } from './lib/provider.mjs';
 import { SCENARIOS, scenarioData } from './lib/fixtures.mjs';
+import { mountGuidedStory } from './lib/guided-story.mjs';
 
 export const App = { page: createDemo(), scenario: 'ready', loading: false };
 const $ = selector => document.querySelector(selector);
@@ -178,4 +179,5 @@ if (typeof document !== 'undefined') {
   },1000);
   await loadScenario('ready');
   window.RepairRelay = { App, loadScenario, render, version:'0.1.0' };
+  mountGuidedStory({ App, loadScenario });
 }
