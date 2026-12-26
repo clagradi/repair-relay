@@ -41,7 +41,7 @@ export async function loadScenario(id) {
     App.page.onChange = render;
     await App.page.readCatalogs();
     App.page.note('source', 'Three public catalogues loaded', 'The fixture records were fetched from the provider pages. All availability changes in this demo happen in this tab.');
-    if (typeof document !== 'undefined') $('#scenario').value = id;
+    if (typeof document !== 'undefined') {$('#scenario').value = id;$('#observed-revision').value='';$('#revision-result').textContent='';}
     return { ok:true };
   } catch (error) {
     App.page.state = 'needs-review';
@@ -77,16 +77,21 @@ export function render(state) {
   $('#hold-timer').textContent = `${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
   const outcome = $('#outcome');
   outcome.className = `outcome ${kind}`;
-  outcome.textContent = state.blockers.length ? state.blockers.map(b=>`${b.title}. ${b.detail}`).join(' ') : state.state === 'confirmed' ? 'The three demo reservations are confirmed. Your repair record includes each reference.' : state.state === 'expired' ? 'The hold expired. Nothing was confirmed.' : state.state === 'needs-review' ? 'An operation has an uncertain outcome. Read the record and release the current kit before trying again.' : '';
+  outcome.textContent = state.blockers.length ? state.blockers.map(b=>`${b.title}${/[?.!]$/.test(b.title)?'':'.'} ${b.detail}`).join(' ') : state.state === 'confirmed' ? 'The three demo reservations are confirmed. Your repair record includes each reference.' : state.state === 'expired' ? 'The hold expired. Nothing was confirmed.' : state.state === 'needs-review' ? 'An operation has an uncertain outcome. Read the record and release the current kit before trying again.' : '';
   const primary = $('#main-action');
   primary.disabled = state.busy || App.loading || state.state === 'needs-review';
   primary.innerHTML = ({ draft:'Find a complete kit <span aria-hidden="true">↗</span>', ready:'Hold the whole kit <span aria-hidden="true">↗</span>', held:'Review &amp; confirm <span aria-hidden="true">↗</span>', confirmed:'Download repair record <span aria-hidden="true">↓</span>', blocked: App.scenario === 'tool-race' ? 'Find another time <span aria-hidden="true">↗</span>' : 'Check again <span aria-hidden="true">↗</span>', expired:'Find a fresh kit <span aria-hidden="true">↗</span>', cancelled:'Find a complete kit <span aria-hidden="true">↗</span>', 'needs-review':'Outcome needs review' })[state.state] || 'Checking…';
   const secondary = $('#secondary-action'); secondary.hidden = !['held','confirmed','needs-review'].includes(state.state); secondary.disabled = state.busy;
   secondary.textContent = state.state === 'confirmed' ? 'Release reservations' : 'Release kit';
   $('#action-note').textContent = ({ ready:'All resources are still available. Holding them is a separate step.', held:'Review the three providers before confirming. The hold expires after five minutes.', confirmed:'These fictional reservations can be released. Downloaded records contain no model keys.', blocked:'No incomplete kit is confirmed. Try another situation to explore a different outcome.', expired:'Expired holds are released. A new kit needs a fresh availability check.', 'needs-review':'Do not assume success or create a duplicate. Try releasing the existing request.' })[state.state] || 'We check the part revision, availability and time overlap before holding anything.';
-  const checks = state.plan?.checks || [];
-  $('#evidence-count').textContent = checks.length ? `${checks.length} checks passed` : 'See the matching rules';
-  $('#evidence-body').innerHTML = checks.length ? checks.map(c=>`<div class="evidence-row"><span>${escape(c.label)}</span><span>✓ ${escape(c.observed)}</span></div>`).join('') + `<p class="evidence-info">${state.plan.rejected.length ? 'The revision A dial was rejected even though its model name matches. ' : ''}Availability is checked again when held and confirmed. Provider sources are linked on each resource.</p>` : '<p class="evidence-info">The solver requires an exact model, revision and part code, the specified tool, a matching volunteer skill and one shared time window. Unknown details remain unresolved.</p>';
+  const checks = state.planCurrent ? state.plan?.checks || [] : [];
+  $('#evidence-count').textContent = checks.length ? `${checks.length} checks passed` : state.plan ? 'Previous plan · no longer current' : 'See the matching rules';
+  $('#evidence-body').innerHTML = checks.length ? checks.map(c=>`<div class="evidence-row"><span>${escape(c.label)}</span><span>✓ ${escape(c.observed)}</span></div>`).join('') + `<p class="evidence-info">${state.plan.rejected.length ? 'The revision A dial was rejected even though its model name matches. ' : ''}Availability is checked again when held and confirmed. Provider sources are linked on each resource.</p>` : `<p class="evidence-info">${state.plan ? 'The previous plan is no longer current. Its matching checks are not evidence of present availability. Find a fresh kit. ' : ''}The solver requires an exact model, revision and part code, the specified tool, a matching volunteer skill and one shared time window. Unknown details remain unresolved.</p>`;
+  const clarify = !state.ticket.revision && !['held','confirmed','needs-review'].includes(state.state);
+  $('#revision-form').hidden = !clarify;
+  $('#demo-label-text').textContent = `${App.page.revisionLabel.model} · REV ${App.page.revisionLabel.revision}`;
+  $('#revision-form button').disabled = state.busy || App.loading;
+  $('#revision-version').value = state.version;
   $('#event-list').innerHTML = [...state.events].reverse().map(e=>`<li data-event="${escape(e.type)}"><span class="event-marker ${escape(e.type)}" aria-hidden="true">${e.id}</span><div><h3>${escape(e.title)}</h3><p>${escape(e.detail)}</p></div><time datetime="${new Date(e.at).toISOString()}">${new Date(e.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</time></li>`).join('');
   document.dispatchEvent(new CustomEvent('repair-relay:record', {detail: state}));
 }
@@ -123,6 +128,15 @@ async function primaryAction() {
   render(App.page.snapshot());
 }
 
+let assistantPromise;
+export function startAssistant() {
+  if (!assistantPromise) assistantPromise=import('./site.js').then(({AssistantMount})=>AssistantMount.start()).then(engine=>{
+    if (!engine) assistantPromise=null;
+    return engine;
+  }).catch(error=>{assistantPromise=null;throw error;});
+  return assistantPromise;
+}
+
 if (typeof document !== 'undefined') {
   App.page.onChange = render;
   render(App.page.snapshot());
@@ -141,12 +155,20 @@ if (typeof document !== 'undefined') {
     await loadScenario('ready');
   });
   $('#about-demo').addEventListener('click',()=>$('#about-dialog').showModal());
-  let agentStarted=false;
   $('#agent-panel').addEventListener('toggle',async()=>{
-    if (!$('#agent-panel').open || agentStarted) return;
-    agentStarted=true;
-    try { const { AssistantMount } = await import('./site.js'); await AssistantMount.start(); }
-    catch { $('#assistant-status').textContent='The assistant could not load. The workbench is still available.'; }
+    if ($('#agent-panel').open) await startAssistant();
+  });
+  $('#proof-start').addEventListener('click',async()=>{
+    $('#proof-start').disabled=true; $('#proof-body').hidden=false;
+    try {const engine=await startAssistant(); if (!engine) throw new Error('Runtime unavailable'); await window.RepairRelay.proof.inspect();}
+    catch {$('#proof-status').textContent='The runtime proof could not load. The workbench is still available. You can try again.';}
+    finally {$('#proof-start').disabled=false;}
+  });
+  $('#revision-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const result=await App.page.recordRevision({revision:$('#observed-revision').value.trim(),sourceId:App.page.revisionLabel.id,expectedVersion:Number($('#revision-version').value)});
+    $('#revision-result').textContent=result.ok ? 'Label recorded. Find a fresh complete kit.' : result.reason;
+    if (result.ok) {$('#observed-revision').value=''; $('#main-action').focus();}
   });
   document.querySelectorAll('a[href="#agent"]').forEach(a=>a.addEventListener('click',()=>{$('#agent-panel').open=true;}));
   setInterval(async()=>{
