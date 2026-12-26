@@ -35,10 +35,11 @@ export async function collect(signal,onRead) {
   demand(publisher.origin!==location.origin, 'Use a separate site to read the workbench.');
   const engine=new Engine({originUrl:location.origin});
   await engine.loadTop();
-  const records=[];
+  // The ticket and catalogues are independent reads. Keep the published
+  // ordering for cross-checks even when bridge responses arrive out of order.
   // One bounded, explicit public action per source. Never execute a write or
   // a peer-selected action. A closed allowlist is also in the caller manifest.
-  for(const [i,[name,tool,id]] of sources.entries()) {
+  const records=await Promise.all(sources.map(async ([name,tool,id],i)=>{
     signal.throwIfAborted();
     const ref=networks[i], folder=new URL('./',ref).href.slice(0,-1);
     demand(new URL(ref).origin===publisher.origin && ref===folder+'/'+name, 'Unexpected source address.');
@@ -59,8 +60,8 @@ export async function collect(signal,onRead) {
       && receipt.status==='succeeded' && receipt.result && (!id || receipt.result.id===id),
       'A public read returned no usable receipt.');
     const record={network:name,source:ref,manifest:peer.fetchedUrls.manifest,action:tool,effect:'read',receipt};
-    records.push(record);
     onRead(record,i);
-  }
+    return record;
+  }));
   return {records,...crossCheck(records)};
 }

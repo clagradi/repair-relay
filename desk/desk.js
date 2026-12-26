@@ -80,14 +80,15 @@ async function start(){
   delete document.querySelector('.print').dataset.filled;
   $('answer').hidden=true;$('record').open=false;$('count').textContent='0 of 4 reads';
   files.forEach((f,i)=>{f.textContent=labels[i];delete f.dataset.ready;});
-  $('status').textContent='Loading the reader and public ticket…';
+  $('status').textContent='Reading the ticket and three suppliers…';
   expose();
   const observe=(record,i)=>{
     const result=record.receipt.result;
     files[i].replaceChildren(line('strong','✓ '+labels[i]),line('span',i?result.name:result.exampleTicket?.model||'Demo ticket'));
     files[i].dataset.ready='yes';evidence.reads.push(record);expose();
-    $('count').textContent=(i+1)+' of 4 reads';
-    $('status').textContent=i===3?'Comparing the catalogues…':'Reading '+labels[i+1].toLowerCase()+'…';
+    const count=evidence.reads.length;
+    $('count').textContent=count+' of 4 reads';
+    $('status').textContent=count===4?'Comparing the catalogues…':count+' of 4 public reads complete…';
   };
   let timer;
   try {
@@ -95,6 +96,7 @@ async function start(){
       control.abort();reject(new Error('The public reads took too long.'));
     },25000);});
     const result=await Promise.race([collect(control.signal,observe),stop]);
+    evidence.reads=result.records;
     renderDesk(result);
     evidence.verified=true;
     $('verdict').focus({preventScroll:true});

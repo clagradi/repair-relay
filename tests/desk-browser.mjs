@@ -48,11 +48,18 @@ async function exercise(kind) {
     await p.evaluate(()=>document.fonts.ready);
     await shot('invite');await checkAxe();
     assert.ok(!requested.some(u=>u.startsWith(published)),'User initiates cross-site reads');
+    if(!live) await p.route(published+'agent-manifest.json',async route=>{
+      const response=await route.fetch();
+      await new Promise(resolve=>setTimeout(resolve,300));
+      await route.fulfill({response});
+    });
     const record=await start();
     await writeFile(new URL(name+'-reads.json',output),JSON.stringify({site,published,record,requests:requested,browser:b.version()},null,2));
     await shot('capacity');
     console.log(name,record.reads.length,record.elapsedMs,record.error||'verified',errors.slice(0,4));
     assert.equal(record.verified,true);
+    assert.equal(await byId('count').textContent(),'4 of 4 reads');
+    if(!live)await p.unroute(published+'agent-manifest.json');
     assert.deepEqual(record.reads.map(r=>r.network),['repair_relay','parts_supply','tools_supply','volunteers_supply']);
     assert.ok(record.reads.every(r=>r.receipt.status==='succeeded' && r.effect==='read' && r.source.startsWith(published)));
     assert.equal(new Set(record.reads.map(r=>r.receipt.requestId)).size,4);
